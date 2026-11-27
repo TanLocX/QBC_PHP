@@ -1,0 +1,1796 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside]{extreport}
+
+% --- Động cơ XeLaTeX & Font chữ chuẩn Nghị định 30/2020/NĐ-CP ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.92]
+
+% --- Căn lề chuẩn báo cáo khoa học ---
+\usepackage[a4paper, top=2.0cm, bottom=2.2cm, left=3.0cm, right=2.0cm, footskip=1.0cm]{geometry}
+
+% --- Các gói hỗ trợ bảng, hình ảnh, đồ họa, mã nguồn ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{listings}
+\usepackage{titletoc}
+\usepackage{indentfirst}
+
+% --- Cấu hình tên tiêu đề tiếng Việt & độ sâu Mục lục (3 cấp) ---
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\lstlistingname}{Mã nguồn}
+\captionsetup[table]{labelfont=bf, textfont=normalfont, labelsep=space, skip=6pt}
+\captionsetup[figure]{labelfont=bf, textfont=normalfont, labelsep=colon, skip=6pt}
+\captionsetup[lstlisting]{labelfont=bf, textfont=normalfont, labelsep=colon, skip=6pt}
+
+% --- Căn chỉnh tiêu đề Chương, Mục & định dạng Mục lục theo mẫu chuẩn ---
+\makeatletter
+\def\@makechapterhead#1{%
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+      {\fontsize{16}{21}\selectfont\bfseries \MakeUppercase{\@chapapp\space \thechapter}:\space #1\par\nobreak}%
+    \else
+      {\fontsize{16}{21}\selectfont\bfseries #1\par\nobreak}%
+    \fi
+    \vskip 14pt
+  }}
+\def\@makeschapterhead#1{%
+  {\parindent \z@ \centering \normalfont
+    {\fontsize{16}{21}\selectfont\bfseries #1\par\nobreak}
+    \vskip 12pt
+  }}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\hspace{0.5em}}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-12pt \@plus -2pt \@minus -2pt}%
+  {6pt \@plus 1pt}%
+  {\normalfont\fontsize{14}{18}\selectfont\bfseries}}
+\renewcommand\subsection{\@startsection {subsection}{2}{\z@}%
+  {-8pt \@plus -2pt \@minus -1pt}%
+  {4pt \@plus 1pt}%
+  {\normalfont\fontsize{13}{17}\selectfont\bfseries}}
+\makeatother
+
+\contentsmargin{1.5em}
+\titlecontents{chapter}[0pt]
+  {\addvspace{3pt}\bfseries}
+  {CHƯƠNG \thecontentslabel:\ }
+  {}
+  {\titlerule*[0.28pc]{.}\contentspage}
+\titlecontents{section}[1.4em]
+  {\addvspace{1pt}\normalfont}
+  {\thecontentslabel.\ }
+  {}
+  {\titlerule*[0.28pc]{.}\contentspage}
+\titlecontents{subsection}[2.8em]
+  {\addvspace{0.5pt}\normalfont}
+  {\thecontentslabel.\ }
+  {}
+  {\titlerule*[0.28pc]{.}\contentspage}
+
+% --- Kiểm soát dòng mồ côi & góa phụ ---
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\linespread{1.3}
+
+% --- Cấu hình khung mã nguồn chuẩn học thuật ---
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\footnotesize\linespread{0.95}\selectfont,
+    lineskip=-0.5pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    rulecolor=\color{blue!40!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    tabsize=2,
+    showstringspaces=false,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!70!black},
+    captionpos=b
+}
+
+\usepackage[hidelinks, unicode, bookmarksnumbered=true, plainpages=false, pdfpagelabels=true]{hyperref}
+\urlstyle{same}
+\def\UrlBreaks{\do\/\do-\do.}
+
+\makeatletter
+\renewenvironment{thebibliography}[1]{%
+  \list{\@biblabel{\@arabic\c@enumiv}}%
+       {\settowidth\labelwidth{\@biblabel{#1}}%
+        \leftmargin\labelwidth
+        \advance\leftmargin\labelsep
+        \itemsep 4pt
+        \parskip 0pt
+        \usecounter{enumiv}%
+        \let\p@enumiv\@empty
+        \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy
+  \clubpenalty4000
+  \@clubpenalty\clubpenalty
+  \widowpenalty4000%
+  \sfcode`\.\@m
+}{\def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}\endlist}
+\makeatother
+
+\begin{document}
+
+% =====================================================================
+% TRANG BÌA
+% =====================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    % Khung viền đôi trang bìa bằng TikZ
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt, color=blue!45!black]
+            ([xshift=2.2cm, yshift=-1.6cm]current page.north west)
+            rectangle
+            ([xshift=-1.6cm, yshift=1.6cm]current page.south east);
+        \draw[line width=0.6pt, color=blue!45!black]
+            ([xshift=2.35cm, yshift=-1.75cm]current page.north west)
+            rectangle
+            ([xshift=-1.75cm, yshift=1.75cm]current page.south east);
+    \end{tikzpicture}
+
+    \begin{center}
+        {\fontsize{14}{16}\selectfont \textbf{TRƯỜNG ĐẠI HỌC ĐỒNG THÁP}}\\[4pt]
+        {\fontsize{14}{16}\selectfont \textbf{KHOA CÔNG NGHỆ VÀ KỸ THUẬT}}
+
+        \vspace{1.2cm}
+
+        \IfFileExists{logo.png}{
+            \includegraphics[width=3.6cm]{logo.png}
+        }{
+            \fbox{\parbox[c][3.2cm][c]{3.2cm}{\centering\small Logo Trường\\(\texttt{logo.png})}}
+        }
+
+        \vspace{1.2cm}
+
+        {\fontsize{16}{20}\selectfont \textbf{BÁO CÁO MÔN HỌC}}\\[6pt]
+        {\fontsize{16}{20}\selectfont \textbf{LẬP TRÌNH WEB PHP}}
+
+        \vspace{1.0cm}
+
+        {\fontsize{13}{16}\selectfont Đề tài:}\\[8pt]
+        {\fontsize{18}{24}\selectfont \textbf{WEBSITE BÁN LAPTOP NÂNG CAO}}
+
+        \vspace{1.2cm}
+
+        {\fontsize{12}{17}\selectfont
+        \begin{tabular}{r@{\hspace{12pt}}l}
+            \textbf{GVHD:} & ThS.~Nguyễn Trung Trí \\[5pt]
+            \textbf{Lớp học phần:} & IN4502N04 \\[5pt]
+            \textbf{Nhóm thực hiện:} & Nhóm 1 \\[5pt]
+            \textbf{Sinh viên:} & 0024417689 -- Phan Trần Gia Hưng \\[3pt]
+            					& 0024417501 -- Nguyễn Tấn Lộc \\[3pt]
+                                & 0024418007 -- Nguyễn Trí Thức \\[3pt]
+                                & 0024418012 -- Đoàn Thị Diễm My \\[3pt]
+                                & 0024417111 -- Trần Thanh Tín \\[3pt]
+                                & 0024417057 -- Nguyễn Thanh Sang \\
+        \end{tabular}
+        }
+
+        \vfill
+
+        {\fontsize{13}{16}\selectfont \textbf{\textit{Đồng Tháp, 29 tháng 11 năm 2026}}}
+    \end{center}
+\end{titlepage}
+
+% =====================================================================
+% PHẦN MỞ ĐẦU (Đánh số trang La Mã thường)
+% =====================================================================
+\pagenumbering{roman}
+\fontsize{13}{18}\selectfont
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{6pt}
+
+% --- LỜI CẢM ƠN ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+{\parindent 0pt \centering \normalfont
+    {\fontsize{16}{21}\selectfont\bfseries LỜI CẢM ƠN\par\nobreak}
+    \vspace{12pt}
+}
+
+Lời đầu tiên, nhóm thực hiện chúng em xin bày tỏ lòng biết ơn chân thành và sâu sắc nhất đến ThS.~Nguyễn Trung Trí---giảng viên phụ trách học phần Lập trình Web PHP---người đã tận tâm truyền đạt cho chúng em những kiến thức nền tảng vững chắc từ HTML, CSS, JavaScript đến lập trình phía máy chủ bằng PHP. Sự hướng dẫn tận tình, những nhận xét sắc sảo và định hướng kiến trúc khoa học của Thầy trong suốt học kỳ là yếu tố quyết định giúp nhóm hoàn thiện đồ án này.
+
+Chúng em cũng xin trân trọng cảm ơn Ban Giám hiệu cùng Quý Thầy/Cô Khoa Công nghệ và Kỹ thuật---Trường Đại học Đồng Tháp đã luôn tạo điều kiện thuận lợi nhất về cơ sở vật chất, hệ thống phòng máy tính thực hành và nguồn học liệu tham khảo phong phú, giúp sinh viên có nền tảng vững chắc để triển khai các bài toán thực tiễn.
+
+Cuối cùng, nhóm xin cảm ơn sự phối hợp, hỗ trợ lẫn nhau của các thành viên trong suốt quá trình thực hiện đề tài. Dù đã cố gắng hết sức, bài báo cáo và sản phẩm khó tránh khỏi những thiếu sót; chúng em rất mong nhận được những ý kiến đóng góp quý báu từ Thầy để hoàn thiện hơn.
+
+\vspace{1.0cm}
+\begin{flushright}
+    \textit{Đồng Tháp, 29 tháng 11 năm 2026} \\[4pt]
+    \textbf{Nhóm sinh viên thực hiện (Nhóm 1)} \\[4pt]
+    \textbf{Phan Trần Gia Hưng -- Nguyễn Tấn Lộc -- Nguyễn Trí Thức} \\
+    \textbf{Đoàn Thị Diễm My -- Trần Thanh Tín -- Nguyễn Thanh Sang}
+\end{flushright}
+
+% --- NHẬN XÉT CỦA GIẢNG VIÊN ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{NHẬN XÉT CỦA GIẢNG VIÊN}
+{\parindent 0pt \centering \normalfont
+    {\fontsize{16}{21}\selectfont\bfseries NHẬN XÉT CỦA GIẢNG VIÊN\par\nobreak}
+    \vspace{14pt}
+}
+
+\foreach \n in {1,...,12}{%
+    \noindent\rule{0pt}{22pt}\dotfill\par
+}
+
+\vspace{0.8cm}
+\noindent
+\textbf{Điểm đánh giá:} \underline{\hspace{3.5cm}}
+
+\vspace{1.0cm}
+\begin{flushright}
+    \textit{Đồng Tháp, ngày \dots\dots{} tháng \dots\dots{} năm 2026} \\[4pt]
+    \textbf{Giảng viên hướng dẫn} \\[3cm]
+    \textbf{ThS.~Nguyễn Trung Trí}
+\end{flushright}
+
+% --- MỤC LỤC ---
+\clearpage
+{\fontsize{12}{15}\selectfont\linespread{1.1}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+}
+
+% --- DANH MỤC CÁC TỪ VIẾT TẮT (Sắp xếp theo thứ tự Alphabet A-Z) ---
+\clearpage
+\chapter*{DANH MỤC CÁC TỪ VIẾT TẮT}
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC CÁC TỪ VIẾT TẮT}
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.02}
+    \begin{tabularx}{\linewidth}{l l X}
+        \toprule
+        \textbf{Viết tắt} & \textbf{Thuật ngữ tiếng Anh} & \textbf{Diễn giải tiếng Việt} \\
+        \midrule
+        ACID & Atomicity, Consistency, Isolation, Durability & Bốn tính chất bảo đảm toàn vẹn giao dịch cơ sở dữ liệu \\
+        CDN & Content Delivery Network & Mạng phân phối nội dung nạp thư viện giao diện \\
+        COD & Cash on Delivery & Thanh toán bằng tiền mặt khi nhận hàng \\
+        CRUD & Create, Read, Update, Delete & Bốn thao tác cơ bản: Thêm, Đọc, Sửa, Xóa dữ liệu \\
+        CSDL & Database & Cơ sở dữ liệu \\
+        CSRF & Cross-Site Request Forgery & Tấn công giả mạo yêu cầu liên trang \\
+        CSS & Cascading Style Sheets & Ngôn ngữ định kiểu trình bày giao diện Web \\
+        ERD & Entity-Relationship Diagram & Sơ đồ thực thể kết hợp thiết kế CSDL \\
+        FK & Foreign Key & Khóa ngoại ràng buộc liên kết giữa các bảng \\
+        HTML & HyperText Markup Language & Ngôn ngữ đánh dấu siêu văn bản cấu trúc trang Web \\
+        HTTP & HyperText Transfer Protocol & Giao thức truyền tải siêu văn bản \\
+        IDOR & Insecure Direct Object Reference & Lỗ hổng tham chiếu đối tượng trực tiếp không an toàn \\
+        MIME & Multipurpose Internet Mail Extensions & Định dạng kiểu nội dung thực của tệp tin \\
+        MVC / 4L & 4-Layer Layered Architecture & Kiến trúc phân tầng 4 lớp (Presentation--Service--Repository--DB) \\
+        OOP & Object-Oriented Programming & Lập trình hướng đối tượng \\
+        OWASP & Open Worldwide Application Security Project & Tổ chức chuẩn hóa bảo mật ứng dụng Web mở \\
+        PDO & PHP Data Objects & Thư viện chuẩn kết nối và truy vấn CSDL trong PHP \\
+        PHP & PHP: Hypertext Preprocessor & Ngôn ngữ lập trình kịch bản phía máy chủ \\
+        PK & Primary Key & Khóa chính định danh duy nhất bản ghi \\
+        PRG & Post--Redirect--Get & Mẫu thiết kế tránh gửi lại biểu mẫu khi tải lại trang \\
+        RDBMS & Relational Database Management System & Hệ quản trị cơ sở dữ liệu quan hệ \\
+        SQL & Structured Query Language & Ngôn ngữ truy vấn có cấu trúc \\
+        UI & User Interface & Giao diện người dùng \\
+        URL & Uniform Resource Locator & Địa chỉ định vị tài nguyên trên Web \\
+        XSS & Cross-Site Scripting & Lỗ hổng chèn mã kịch bản độc hại phía Client \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% --- DANH MỤC HÌNH ẢNH ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
+\listoffigures
+
+% --- DANH MỤC BẢNG BIỂU ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables
+
+% =====================================================================
+% NỘI DUNG CHÍNH (Đánh số trang Ả Rập bắt đầu từ Chương 1)
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+% CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI
+% =====================================================================
+\chapter{TỔNG QUAN ĐỀ TÀI}
+
+\section{Lý do chọn đề tài}
+
+Nhu cầu tìm kiếm, so sánh cấu hình và đặt mua laptop trực tuyến ngày càng phổ biến. Do sản phẩm có giá trị cao và nhiều thông số kỹ thuật như CPU, RAM, SSD, card đồ họa, màn hình hay tần số quét, website bán hàng cần hỗ trợ lọc đa tiêu chí linh hoạt cùng giao diện tương thích trên cả máy tính và điện thoại.
+
+Tuy nhiên, nhiều website PHP thuần ở mức cơ bản vẫn trộn lẫn câu lệnh truy vấn cơ sở dữ liệu vào giao diện, gây khó bảo trì và dễ xảy ra âm tồn kho khi nhiều người đặt mua cùng lúc. Ngoài ra, việc thiếu kiểm tra dữ liệu phía máy chủ dễ phát sinh các lỗ hổng bảo mật theo chuẩn OWASP như SQL Injection, XSS, CSRF hay IDOR.
+
+Vì vậy, nhóm lựa chọn đề tài ``Website bán laptop nâng cao'' sử dụng PHP~8.1+ thuần, MySQL và PDO theo kiến trúc phân tầng 4~lớp kết hợp mẫu PRG. Hướng tiếp cận này giúp kiểm soát chặt chẽ bảo mật phía máy chủ, bảo toàn giao dịch đặt hàng theo chuẩn ACID và đáp ứng đầy đủ quy trình mua sắm lẫn quản trị.
+
+\section{Mục tiêu và phạm vi nghiên cứu}
+
+\subsection{Mục tiêu hệ thống}
+
+Đồ án hướng tới xây dựng website bán laptop TechLaptop bằng PHP~8.1+ thuần và MySQL, đáp ứng trọn vẹn quy trình mua sắm của khách hàng lẫn nghiệp vụ quản trị. Các mục tiêu trọng tâm gồm:
+
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Giao diện thân thiện, đa thiết bị:} Thiết kế bố cục responsive bằng Bootstrap~5, hoạt động ổn định trên máy tính, máy tính bảng và điện thoại.
+    \item \textbf{Khám phá và lọc cấu hình linh hoạt:} Hỗ trợ tìm kiếm theo tên, CPU, mô tả; lọc kết hợp theo hãng, nhu cầu sử dụng, khoảng giá, CPU, RAM, SSD, card đồ họa, màn hình, tần số quét và tình trạng còn hàng cùng phân trang rõ ràng.
+    \item \textbf{Giỏ hàng và đặt hàng an toàn:} Quản lý giỏ hàng theo Session, hỗ trợ thanh toán khi nhận hàng hoặc thanh toán trực tuyến giả lập; xử lý đặt hàng qua PDO Transaction để trừ kho chính xác và không tin đơn giá từ phía trình duyệt.
+    \item \textbf{Phân hệ quản trị đầy đủ:} Cung cấp trang tổng quan, thống kê doanh thu, quản lý sản phẩm kèm tải ảnh lên an toàn, quản lý đơn hàng và tra cứu danh sách người dùng.
+    \item \textbf{Bảo mật theo chuẩn OWASP:} Phòng chống SQL Injection, XSS, CSRF, Session Fixation và lỗ hổng IDOR.
+\end{itemize}
+
+\subsection{Đối tượng và phạm vi triển khai}
+
+Hệ thống phục vụ ba nhóm đối tượng chính. Khách vãng lai có thể xem danh mục, tìm kiếm, lọc cấu hình và xem chi tiết sản phẩm. Khách hàng đã đăng nhập được thêm quyền đặt mua, theo dõi hoặc tự hủy đơn đang chờ xử lý và cập nhật hồ sơ cá nhân, trong khi quản trị viên phụ trách quản lý kho hàng, trạng thái đơn và theo dõi doanh thu.
+
+Về phạm vi kỹ thuật, ứng dụng được phát triển và chạy thử nghiệm trên máy chủ cục bộ XAMPP với Apache, PHP~8.1+ và MySQL~InnoDB, không sử dụng framework phía máy chủ. Cơ sở dữ liệu khởi tạo gồm 4~bảng cùng bộ dữ liệu mẫu gồm 30~laptop của 7~hãng và 18~đơn hàng lịch sử nhằm phục vụ kiểm thử các tình huống nghiệp vụ.
+
+Phương thức thanh toán trực tuyến trong phạm vi môn học chỉ dừng ở mức mô phỏng kết quả thành công hoặc thất bại, chưa kết nối cổng thanh toán thực tế của ngân hàng hay ví điện tử.
+
+\section{Phương pháp nghiên cứu và quy trình làm việc}
+
+Để bảo đảm tính khoa học và khả năng kiểm soát mã nguồn xuyên suốt đồ án, nhóm kết hợp ba phương pháp nghiên cứu chính:
+
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Nghiên cứu lý thuyết:} Tìm hiểu tài liệu kỹ thuật về PHP~8.1+, MySQL InnoDB, PDO, kiến trúc phân tầng 4~lớp, mẫu PRG, giao diện responsive với Bootstrap~5 và các khuyến nghị bảo mật ứng dụng Web của OWASP.
+    \item \textbf{Phân tích và thiết kế hệ thống:} Mô hình hóa tác nhân, ca sử dụng, chuẩn hóa 11~quy tắc nghiệp vụ và thiết kế cơ sở dữ liệu quan hệ gồm 4~bảng có khóa ngoại cùng chỉ mục phù hợp.
+    \item \textbf{Thực nghiệm và kiểm thử:} Tự cài đặt mã nguồn PHP thuần theo từng phân hệ, sau đó kiểm thử hộp đen chức năng và thử nghiệm các kịch bản tấn công phổ biến để phát hiện, khắc phục lỗi trước khi nghiệm thu.
+\end{itemize}
+
+Về quy trình làm việc nhóm, mã nguồn được phân chia rạch ròi theo phạm vi phụ trách gồm tầng lõi và xác thực, phân hệ khách hàng, phân hệ quản trị nhằm tránh xung đột khi phát triển song song. Các thành viên sử dụng Git theo quy tắc tách nhánh tính năng từ nhánh chính, kiểm tra cú pháp bằng \texttt{php -l}, đối chiếu các chốt chặn bảo mật qua 4~tầng rồi mới kiểm tra chéo và hợp nhất mã nguồn.
+
+\section{Phân công thực hiện}
+
+Nhóm gồm sáu thành viên, trong đó ba thành viên phát triển chính đảm nhiệm toàn bộ kiến trúc hệ thống, lập trình chức năng, bảo mật và biên soạn tài liệu trình bày. Ba thành viên còn lại hỗ trợ chuẩn bị dữ liệu mẫu, kiểm thử giao diện cơ bản và rà soát văn bản như trình bày tại Bảng~\ref{tab:phan_cong}.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|l|>{\raggedright\arraybackslash}p{7.7cm}|c|}
+    \caption{Bảng phân công nhiệm vụ các thành viên}\label{tab:phan_cong} \\
+    \hline
+    \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} & \textbf{Đóng góp} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} & \textbf{Đóng góp} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    Phan Trần Gia Hưng & 0024417689 & \textbf{Backend lõi, bảo mật và đặt hàng.} \texttt{database.sql}, \texttt{config/config.php}, \texttt{app/Core/Database.php}, \texttt{Auth.php}, \texttt{Security.php}, \texttt{AuthService.php}, \texttt{OrderService.php}, \texttt{login.php}, \texttt{register.php}, \texttt{profile.php}, \texttt{checkout.php}, \texttt{actions/process-checkout.php}. Báo cáo: Cơ sở lý thuyết, thiết kế CSDL, bảo mật và hiệu đính toàn bộ. Slide: kiến trúc 4~tầng, CSDL và bảo mật. & 24\% \\
+    \hline
+    Nguyễn Tấn Lộc & 0024417501 & \textbf{Phân hệ Khách hàng và giao diện.} \texttt{index.php}, \texttt{products.php}, \texttt{product-detail.php}, \texttt{cart.php}, \texttt{payment-sim.php}, \texttt{my-orders.php}, \texttt{order-detail.php}, \texttt{views/}, \texttt{assets/css/style.css}, \texttt{actions/cart-*.php}, \texttt{actions/process-payment.php}, \texttt{actions/cancel-order.php}. Báo cáo: Tổng quan đề tài, phân tích yêu cầu và cài đặt phân hệ khách hàng. Slide: giới thiệu đề tài, giao diện và luồng mua hàng. & 23\% \\
+    \hline
+    Nguyễn Trí Thức & 0024418007 & \textbf{Phân hệ Quản trị và thống kê.} \texttt{admin/index.php}, \texttt{admin/products.php}, \texttt{admin/product-form.php}, \texttt{admin/orders.php}, \texttt{admin/order-detail.php}, \texttt{admin/users.php}, \texttt{admin/reports.php}, \texttt{admin/actions/}, \texttt{ReportRepository.php}, \texttt{app/Core/Uploader.php}. Báo cáo: phân tích yêu cầu quản trị, cài đặt quản trị, kiểm thử và kết luận. Slide: quản trị sản phẩm, đơn hàng và kết quả. & 23\% \\
+    \hline
+    Đoàn Thị Diễm My & 0024418012 & \textbf{Dữ liệu mẫu và tài liệu mô tả.} Thu thập, đối chiếu thông số kỹ thuật và hình ảnh cho 30~sản phẩm thuộc 7~hãng; hỗ trợ kiểm tra danh mục thuật ngữ viết tắt và tài liệu tham khảo. & 10\% \\
+    \hline
+    Trần Thanh Tín & 0024417111 & \textbf{Kiểm thử giao diện cơ bản.} Chạy thử các luồng tìm kiếm, lọc sản phẩm, giỏ hàng trên máy tính và di động; chụp ảnh màn hình minh họa và ghi nhận lỗi hiển thị. & 10\% \\
+    \hline
+    Nguyễn Thanh Sang & 0024417057 & \textbf{Biên tập văn bản và chuẩn bị trình bày.} Rà soát lỗi chính tả, kiểm tra định dạng bảng biểu, mục lục trong báo cáo và hỗ trợ chuẩn bị kịch bản trình chiếu demo. & 10\% \\
+\end{longtable}
+}
+
+% =====================================================================
+% CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ NỀN TẢNG
+% =====================================================================
+\chapter{CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ NỀN TẢNG}
+
+\section{Kiến trúc Web Client--Server và quản lý phiên}
+
+Chương này trình bày nền tảng lý thuyết về mô hình trao đổi thông tin trên Web, kiến trúc phân tầng, các lỗ hổng bảo mật phổ biến và cơ sở lựa chọn công nghệ cho hệ thống. Trong phần đầu tiên, hai khái niệm cốt lõi là mô hình Client--Server qua giao thức HTTP và cơ chế duy trì trạng thái người dùng bằng Session cùng Cookie được phân tích làm cơ sở cho quá trình cài đặt ở các chương sau.
+
+\subsection{Mô hình trao đổi HTTP Client--Server}
+
+Website bán laptop vận hành theo mô hình khách--chủ, trong đó phía khách là trình duyệt web trên máy tính hoặc điện thoại gửi yêu cầu, còn phía chủ là máy chủ Apache tích hợp trình thông dịch PHP~8.1+ kết nối tới hệ quản trị cơ sở dữ liệu MySQL. Mọi giao tiếp giữa hai bên đều tuân theo giao thức truyền tải siêu văn bản HTTP hoạt động trên chu trình yêu cầu và phản hồi~\cite{mdn_http_vi}.
+
+Khi người dùng truy cập trang danh sách sản phẩm hoặc nhấn nút đặt hàng, trình duyệt đóng gói một thông điệp yêu cầu gồm phương thức HTTP, đường dẫn tài nguyên, các tiêu đề mô tả và dữ liệu biểu mẫu gửi kèm. Máy chủ tiếp nhận yêu cầu, điều phối mã nguồn PHP xử lý nghiệp vụ, truy vấn dữ liệu cần thiết từ MySQL rồi kết xuất thành mã HTML hoặc lệnh chuyển hướng trả về cho trình duyệt hiển thị, như minh họa tại Hình~\ref{fig:client_server_http}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=blue!4, text width=3.6cm, minimum height=1.55cm, align=center, font=\small},
+        arr/.style={-{Stealth[length=2.4mm]}, thick, draw=blue!45!black},
+        lbl/.style={font=\footnotesize, align=center, fill=white, inner sep=2pt}
+    ]
+        \node[box] (client) {\textbf{Trình duyệt (Client)}\\HTML, CSS, Bootstrap~5\\Cookie \texttt{TECHLAPTOP\_SID}};
+        \node[box, right=2.1cm of client] (server) {\textbf{Máy chủ Web (Server)}\\Apache + PHP~8.1+\\Session \& Nghiệp vụ};
+        \node[box, right=2.1cm of server] (db) {\textbf{CSDL MySQL}\\Engine InnoDB\\4~bảng dữ liệu};
+
+        \draw[arr] ([yshift=8pt]client.east) -- node[above, lbl] {1. \texttt{GET}/\texttt{POST}} ([yshift=8pt]server.west);
+        \draw[arr] ([yshift=-8pt]server.west) -- node[below, lbl] {4. HTML / 302} ([yshift=-8pt]client.east);
+
+        \draw[arr] ([yshift=8pt]server.east) -- node[above, lbl] {2. PDO SQL} ([yshift=8pt]db.west);
+        \draw[arr] ([yshift=-8pt]db.west) -- node[below, lbl] {3. Dữ liệu} ([yshift=-8pt]server.east);
+    \end{tikzpicture}
+    \caption{Mô hình trao đổi HTTP Client--Server trong hệ thống TechLaptop}\label{fig:client_server_http}
+\end{figure}
+
+Trong ứng dụng Web, hai phương thức được sử dụng phổ biến nhất là \texttt{GET} và \texttt{POST}. Phương thức \texttt{GET} gắn tham số trực tiếp trên đường dẫn URL và chỉ phù hợp cho các thao tác đọc dữ liệu như tìm kiếm, lọc cấu hình laptop hay phân trang. Ngược lại, phương thức \texttt{POST} đóng gói dữ liệu trong phần thân yêu cầu để thực hiện các tác vụ làm thay đổi trạng thái hệ thống như đăng nhập, cập nhật giỏ hàng hoặc tạo đơn hàng nhằm tránh lộ tham số trên thanh địa chỉ và hỗ trợ bảo vệ bằng mã xác thực phiên.
+
+\subsection{Cơ chế quản lý trạng thái bằng HTTP Session và Cookie}
+
+Giao thức HTTP có bản chất phi trạng thái, nghĩa là máy chủ xử lý từng yêu cầu độc lập và không tự động ghi nhớ người dùng giữa hai lần tải trang liên tiếp. Để duy trì thông tin xuyên suốt quá trình mua sắm như danh tính tài khoản đã đăng nhập hay các sản phẩm đang nằm trong giỏ hàng, ứng dụng Web phải kết hợp hai cơ chế là Cookie phía trình duyệt và Session phía máy chủ.
+
+Cookie là tệp dữ liệu nhỏ do máy chủ gửi về qua tiêu đề phản hồi để trình duyệt lưu trữ và tự động đính kèm lại trong các yêu cầu kế tiếp gửi về cùng tên miền. Do dữ liệu Cookie nằm trên thiết bị người dùng nên dễ bị xem hoặc chỉnh sửa thủ công nếu lưu trực tiếp thông tin nhạy cảm. Vì vậy, hệ thống chỉ dùng Cookie để giữ một mã định danh phiên ngẫu nhiên, còn toàn bộ dữ liệu thực tế như giỏ hàng hay quyền quản trị đều lưu tập trung trên máy chủ qua HTTP Session.
+
+Khi người dùng truy cập website lần đầu, PHP tạo một phiên làm việc riêng trên máy chủ và gắn tên Cookie là \texttt{TECHLAPTOP\_SID} mang mã định danh phiên duy nhất. Nhằm hạn chế nguy cơ đánh cắp phiên hoặc cố định phiên, cấu hình khởi tạo thiết lập cờ \texttt{httponly} để chặn mã kịch bản JavaScript đọc Cookie, cờ \texttt{samesite=Lax} để giảm rủi ro gửi kèm Cookie trái phép từ trang ngoài, đồng thời bật \texttt{use\_strict\_mode} và gọi \texttt{session\_regenerate\_id(true)} ngay khi đăng nhập hoặc đăng xuất thành công. Sự khác biệt về đặc tính giữa Cookie và Session được tổng hợp tại Bảng~\ref{tab:cookie_session}.
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh đặc điểm giữa HTTP Cookie và HTTP Session trong ứng dụng Web}\label{tab:cookie_session}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l X X}
+        \toprule
+        \textbf{Tiêu chí} & \textbf{HTTP Cookie} & \textbf{HTTP Session} \\
+        \midrule
+        Nơi lưu trữ & Lưu tại trình duyệt trên thiết bị người dùng & Lưu trên máy chủ Web và ánh xạ qua mã phiên \\
+        Mức độ bảo mật & Dễ bị người dùng xem hoặc sửa giá trị nếu không bảo vệ & An toàn hơn do dữ liệu gốc không rời khỏi máy chủ \\
+        Dung lượng & Giới hạn nhỏ, thường khoảng 4~KB mỗi Cookie & Phụ thuộc bộ nhớ hoặc cấu hình lưu trữ máy chủ \\
+        Vai trò trong TechLaptop & Chỉ lưu mã phiên \texttt{TECHLAPTOP\_SID} với cờ \texttt{httponly} & Lưu trạng thái đăng nhập, giỏ hàng và mã CSRF \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Kiến trúc phân tầng 4 lớp và mẫu PRG}
+
+\subsection{Nguyên tắc tách 4 tầng (Presentation--Service--Repository--DB)}
+
+Trong lập trình PHP truyền thống ở quy mô nhỏ, mã HTML giao diện, logic kiểm tra dữ liệu và câu lệnh truy vấn SQL thường viết lẫn lộn trong cùng một tệp. Cách tổ chức này nhanh gọn ở giai đoạn khởi đầu nhưng khiến mã nguồn phình to khi thêm tính năng, khó kiểm soát lỗi bảo mật và dễ phát sinh trùng lặp truy vấn giữa nhiều trang. Để khắc phục, hệ thống TechLaptop áp dụng mô hình kiến trúc phân tầng gồm bốn lớp tách biệt trách nhiệm rõ ràng~\cite{murach_php_vn}, tóm tắt tại Bảng~\ref{tab:four_layers}.
+
+\begin{table}[H]
+    \centering
+    \caption{Phân công trách nhiệm giữa 4~tầng trong kiến trúc hệ thống}\label{tab:four_layers}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l l X}
+        \toprule
+        \textbf{Tầng} & \textbf{Thành phần chính} & \textbf{Trách nhiệm và ràng buộc} \\
+        \midrule
+        1. Presentation & Các tệp \texttt{*.php}, \texttt{views/}, \texttt{actions/}, \texttt{admin/} & Hiển thị giao diện HTML Bootstrap~5, bọc dữ liệu qua \texttt{Security::e()}, tiếp nhận biểu mẫu \texttt{POST} và điều hướng. \\
+        2. Application / Service & Thư mục \texttt{app/Services/} & Xử lý quy tắc nghiệp vụ, kiểm tra dữ liệu đầu vào, đồng bộ giá từ CSDL và điều phối PDO Transaction. \\
+        3. Persistence / Repository & Thư mục \texttt{app/Repositories/} và \texttt{Database.php} & Nơi duy nhất viết câu lệnh SQL qua PDO Prepared Statement, cô lập chi tiết truy xuất khỏi tầng nghiệp vụ. \\
+        4. Database & MySQL với engine InnoDB & Lưu trữ 4~bảng dữ liệu quan hệ, bảo đảm khóa ngoại, chỉ mục và khóa dòng khi giao dịch đồng thời. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Việc tách tầng giúp ba thành viên phát triển chính làm việc song song mà ít chồng chéo lên nhau. Khi cần thay đổi cách bố trí giao diện ở tầng Presentation hoặc chỉnh sửa câu lệnh SQL ở tầng Repository, phần logic nghiệp vụ cốt lõi tại tầng Service vẫn giữ nguyên tính ổn định. Quan hệ phụ thuộc giữa các tầng được thể hiện tại Hình~\ref{fig:four_layer_arch}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        layer/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=blue!4, text width=8.6cm, minimum height=1.05cm, align=center, font=\small},
+        arr/.style={-{Stealth[length=2.4mm]}, thick, draw=blue!45!black},
+        openarr/.style={-{Stealth[length=2.4mm]}, thick, dashed, draw=black!70}
+    ]
+        \node[layer] (l1) {\textbf{Tầng 1: Presentation} --- \texttt{*.php}, \texttt{views/}, \texttt{actions/}, \texttt{admin/}};
+        \node[layer, below=0.55cm of l1] (l2) {\textbf{Tầng 2: Application / Service} --- \texttt{AuthService}, \texttt{ProductService}, \texttt{CartService}, \texttt{OrderService}};
+        \node[layer, below=0.55cm of l2] (l3) {\textbf{Tầng 3: Persistence / Repository} --- \texttt{UserRepository}, \texttt{ProductRepository}, \texttt{OrderRepository}, \texttt{ReportRepository}};
+        \node[layer, below=0.55cm of l3] (l4) {\textbf{Tầng 4: Database} --- MySQL InnoDB (\texttt{users}, \texttt{products}, \texttt{orders}, \texttt{order\_details})};
+
+        \draw[arr] (l1.south) -- (l2.north);
+        \draw[arr] (l2.south) -- (l3.north);
+        \draw[arr] (l3.south) -- (l4.north);
+
+        \draw[openarr] (l1.east) -- ++(1.1,0) |- node[pos=0.25, right, align=left, font=\footnotesize] {Open Layer\\(chỉ đọc thống kê\\từ \texttt{admin/reports.php})} (l3.east);
+    \end{tikzpicture}
+    \caption{Kiến trúc phân tầng 4~lớp và ngoại lệ Open Layer trong TechLaptop}\label{fig:four_layer_arch}
+\end{figure}
+
+\subsection{Quy tắc Closed/Open Layer và mẫu Post--Redirect--Get (PRG)}
+
+Hệ thống tuân thủ nguyên tắc phân tầng đóng làm chuẩn mặc định cho mọi luồng xử lý chính: tầng Presentation chỉ gọi sang tầng Service, và tầng Service chỉ gọi xuống tầng Repository thay vì chọc thẳng vào cơ sở dữ liệu. Tuy nhiên, đối với các màn hình báo cáo chỉ đọc ở phân hệ quản trị như trang tổng quan và trang thống kê doanh thu, kiến trúc cho phép áp dụng ngoại lệ tầng mở bằng cách để \texttt{admin/index.php} cùng \texttt{admin/reports.php} gọi trực tiếp \texttt{ReportRepository}, tránh tạo thêm lớp Service trung gian rỗng không mang lại giá trị xử lý.
+
+Song song với phân tầng, toàn bộ các thao tác làm thay đổi dữ liệu đều triển khai theo mẫu Post--Redirect--Get. Nếu máy chủ trả thẳng trang HTML ngay sau một yêu cầu \texttt{POST} như thêm vào giỏ hàng hay đặt mua, việc người dùng nhấn phím tải lại trang sẽ khiến trình duyệt gửi lặp lại đúng yêu cầu cũ, dẫn đến cộng dồn số lượng hoặc tạo trùng đơn hàng ngoài ý muốn.
+
+Theo mẫu PRG, các tệp xử lý tại \texttt{actions/} và \texttt{admin/actions/} chỉ tiếp nhận \texttt{POST}, xác thực mã CSRF ngay dòng đầu, gọi tầng Service thực hiện nghiệp vụ rồi ghi thông báo kết quả tạm thời vào Session thông qua \texttt{Security::flash()}. Ngay sau đó, máy chủ trả về phản hồi chuyển hướng HTTP~302 để trình duyệt tự động gọi lại một trang \texttt{GET} sạch sẽ, bảo đảm thao tác tải lại trang hoàn toàn an toàn như trình bày tại Hình~\ref{fig:prg_pattern}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        stepbox/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=gray!6, text width=3.4cm, minimum height=1.25cm, align=center, font=\footnotesize},
+        arr/.style={-{Stealth[length=2.3mm]}, thick, draw=blue!45!black}
+    ]
+        \node[stepbox] (b1) {\textbf{1. Gửi biểu mẫu}\\Trình duyệt gửi \texttt{POST}\\kèm \texttt{csrf\_token}};
+        \node[stepbox, right=1.15cm of b1] (b2) {\textbf{2. Xử lý nghiệp vụ}\\\texttt{requirePostCsrf()}\\Gọi Service \& lưu DB};
+        \node[stepbox, right=1.15cm of b2] (b3) {\textbf{3. Chuyển hướng 302}\\Ghi \texttt{Security::flash()}\\Trả mã HTTP~302};
+        \node[stepbox, below=0.95cm of b2] (b4) {\textbf{4. Tải trang GET đích}\\Hiển thị kết quả \& Flash\\Nhấn F5 chỉ lặp lại \texttt{GET}};
+
+        \draw[arr] (b1.east) -- (b2.west);
+        \draw[arr] (b2.east) -- (b3.west);
+        \draw[arr] (b3.south) |- (b4.east);
+        \draw[arr, dashed] (b4.west) -| node[pos=0.25, below, font=\footnotesize] {Không gửi trùng dữ liệu \texttt{POST}} (b1.south);
+    \end{tikzpicture}
+    \caption{Lưu đồ hoạt động của mẫu Post--Redirect--Get trong xử lý biểu mẫu}\label{fig:prg_pattern}
+\end{figure}
+
+\section{Các nguy cơ bảo mật ứng dụng Web theo chuẩn OWASP}
+
+Trong phát triển ứng dụng Web hướng thương mại điện tử, dữ liệu tài khoản và giao dịch đặt hàng là mục tiêu tấn công thường xuyên. Các phần dưới đây phân tích những nguy cơ bảo mật trọng yếu theo khuyến nghị của tổ chức OWASP~\cite{owasp_cheatsheets} cùng cơ chế phòng vệ tương ứng được thiết kế trong hệ thống TechLaptop, đồng thời tóm tắt tại Bảng~\ref{tab:owasp_summary}.
+
+\subsection{SQL Injection và cơ chế PDO Prepared Statements}
+
+Lỗ hổng SQL Injection xảy ra khi ứng dụng nối trực tiếp dữ liệu do người dùng nhập vào chuỗi câu lệnh truy vấn cơ sở dữ liệu. Kẻ tấn công có thể chèn thêm toán tử logic hoặc dấu kết thúc chuỗi để làm thay đổi cấu trúc truy vấn, từ đó vượt qua bước đăng nhập hoặc đọc trái phép dữ liệu trong các bảng.
+
+Để phòng chống triệt để, toàn bộ các tệp thuộc tầng Repository đều bắt buộc sử dụng cơ chế PDO Prepared Statements~\cite{owasp_cheatsheets} kèm cấu hình tắt giả lập tại tệp \texttt{Database.php} với tham số \texttt{ATTR\_EMULATE\_PREPARES = false}. Cơ chế này tách rời quá trình thực thi làm hai pha qua giao thức của MySQL: pha đầu tiên gửi khung câu lệnh có chứa các ô giữ chỗ để hệ quản trị phân tích cú pháp và khóa cứng cấu trúc, pha thứ hai mới truyền giá trị đầu vào thuần túy vào các ô giữ chỗ đó. Nhờ vậy, mọi ký tự đặc biệt từ phía trình duyệt đều chỉ được xem như dữ liệu so sánh thông thường.
+
+Đối với các truy vấn có cấu trúc đặc thù không truyền được trực tiếp một tham số đơn lẻ, hệ thống áp dụng biện pháp bổ trợ riêng. Khi lọc danh sách nhiều mã sản phẩm bằng mệnh đề \texttt{IN}, phương thức truy vấn sinh động các tham số định danh tuần tự theo số lượng phần tử hợp lệ. Với từ khóa tìm kiếm sử dụng \texttt{LIKE}, phương thức \texttt{escapeLike()} thuộc lớp \texttt{Database} thoát các ký tự đại diện phần trăm, gạch dưới và dấu chấm than trước khi ghép vào mệnh đề \texttt{ESCAPE '!'} nhằm tránh làm sai lệch phạm vi tìm kiếm.
+
+\subsection{Cross-Site Scripting (XSS) và mã hóa đầu ra}
+
+Cross-Site Scripting hay gọi tắt là XSS phát sinh khi ứng dụng hiển thị lại dữ liệu người dùng nhập mà không qua xử lý, cho phép kẻ tấn công chèn mã kịch bản HTML hoặc JavaScript độc hại chạy trên trình duyệt của nạn nhân. Kịch bản này có thể sửa đổi giao diện trang web hoặc đánh cắp thông tin hiển thị trong phiên làm việc.
+
+Hệ thống khắc phục bằng nguyên tắc mã hóa toàn bộ dữ liệu động ngay trước khi xuất ra HTML~\cite{owasp_cheatsheets} thông qua hàm rút gọn \texttt{e()}, gọi tới \texttt{Security::e()} dựa trên hàm \texttt{htmlspecialchars()} với cờ \texttt{ENT\_QUOTES | ENT\_SUBSTITUTE} và bảng mã \texttt{UTF-8}. Các ký tự có ý nghĩa điều khiển thẻ như dấu nhỏ hơn, lớn hơn hay ngoặc kép được chuyển đổi thành thực thể văn bản vô hại khi hiển thị tại trang sản phẩm, giỏ hàng và trang quản trị. Riêng các mảng số liệu truyền cho thư viện vẽ biểu đồ \texttt{Chart.js} tại trang thống kê quản trị được chuyển đổi qua \texttt{Security::json()} nhằm ngăn kịch bản thoát khỏi khối thẻ dữ liệu.
+
+\subsection{Cross-Site Request Forgery (CSRF) và Session Fixation}
+
+Tấn công giả mạo yêu cầu liên trang CSRF lợi dụng việc trình duyệt tự động gửi kèm Cookie phiên trong mỗi yêu cầu tới tên miền quen thuộc. Nếu người dùng đang đăng nhập mà truy cập vào một liên kết độc hại, trang web ngoài có thể âm thầm gửi biểu mẫu giả làm thay đổi giỏ hàng hoặc hủy đơn hàng của nạn nhân. Để ngăn chặn, hệ thống sinh một chuỗi mã ngẫu nhiên gồm 64~ký tự hệ thập lục phân từ hàm \texttt{random\_bytes(32)} gắn theo từng Session, sau đó nhúng vào mọi biểu mẫu \texttt{POST} thông qua \texttt{Security::csrfField()}. Mọi tệp xử lý tại \texttt{actions/} và \texttt{admin/actions/} đều gọi \texttt{Security::requirePostCsrf()} ngay dòng đầu để từ chối yêu cầu \texttt{GET} với mã lỗi HTTP~405 và kiểm tra khớp token bằng hàm so sánh hằng thời gian \texttt{hash\_equals()}, trả về mã lỗi HTTP~419 nếu thiếu hoặc sai mã xác thực.
+
+Bên cạnh CSRF, kỹ thuật Session Fixation nhằm ép nạn nhân sử dụng một mã định danh phiên đã biết trước từ lúc chưa đăng nhập, chờ người dùng xác thực thành công rồi dùng chính mã phiên đó để chiếm quyền. Trong lớp \texttt{Auth}, cả hai phương thức \texttt{Auth::login()} và \texttt{Auth::logout()} đều gọi \texttt{session\_regenerate\_id(true)} để cấp lại mã phiên hoàn toàn mới và xóa ngay tệp phiên cũ ở máy chủ.
+
+\subsection{Kiểm soát truy cập (IDOR) và tải tệp an toàn}
+
+Lỗ hổng kiểm soát truy cập thường biểu hiện qua hai dạng là leo thang đặc quyền lên trang quản trị và tham chiếu đối tượng trực tiếp không an toàn IDOR. Hệ thống chặn truy cập trái phép ngay phía máy chủ thông qua hai hàm \texttt{Auth::requireLogin()} và \texttt{Auth::requireAdmin()}, trả về mã HTTP~403 nếu tài khoản khách hàng cố mở đường dẫn thuộc phân hệ quản trị. Đối với các thao tác xem chi tiết tại \texttt{order-detail.php}, thanh toán qua \texttt{payment-sim.php}, xem kết quả tại \texttt{order-success.php} hay hủy đơn qua \texttt{cancel-order.php}, truy vấn ở tầng Repository luôn ràng buộc đồng thời mã đơn hàng với mã người dùng từ \texttt{Auth::id()}, chặn truy cập trái phép bằng trang lỗi HTTP~404 và từ chối hủy nếu đơn không thuộc về tài khoản đang đăng nhập.
+
+Với chức năng tải ảnh sản phẩm lên máy chủ ở khu vực quản trị, việc chỉ kiểm tra đuôi tên tệp rất dễ bị qua mặt bằng cách đổi tên tệp kịch bản PHP thành tệp ảnh. Lớp \texttt{Uploader} xử lý theo bốn bước chặt chẽ gồm giới hạn dung lượng không vượt quá 2~MB, kiểm tra kiểu MIME thực từ nội dung tệp bằng \texttt{finfo}, xác minh cấu trúc cùng kích thước ảnh hợp lệ trong khoảng $50\times50$ đến $8000\times8000$~điểm ảnh qua \texttt{getimagesize()}, và đổi tên tệp lưu thành chuỗi ngẫu nhiên 32~ký tự hex. Ngoài ra, thư mục \texttt{uploads/products/} được cấu hình tệp \texttt{.htaccess} tắt liệt kê danh sách tệp và cấm thực thi mọi đuôi mã kịch bản.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp các nguy cơ bảo mật OWASP và giải pháp áp dụng trong TechLaptop}\label{tab:owasp_summary}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l X X}
+        \toprule
+        \textbf{Nguy cơ} & \textbf{Cơ chế phòng chống chính} & \textbf{Vị trí cài đặt tiêu biểu} \\
+        \midrule
+        SQL Injection & PDO Prepared Statements với \texttt{EMULATE\_PREPARES = false}, thoát \texttt{LIKE} & \texttt{Database.php}, các lớp \texttt{Repositories/} \\
+        XSS & Mã hóa đầu ra HTML bằng \texttt{e()} và dữ liệu biểu đồ bằng \texttt{Security::json()} & \texttt{Security.php}, các trang \texttt{views/} và \texttt{admin/} \\
+        CSRF & Bắt buộc phương thức \texttt{POST} kèm token ngẫu nhiên kiểm tra qua \texttt{hash\_equals()} & \texttt{Security::requirePostCsrf()}, \texttt{actions/} \\
+        Session Fixation & Đổi mới và hủy mã phiên cũ khi đăng nhập hoặc đăng xuất & \texttt{Auth::login()}, \texttt{Auth::logout()} \\
+        IDOR và phân quyền & Xác thực phiên, kiểm tra quyền quản trị và ràng buộc \texttt{user\_id} từ Session & \texttt{Auth.php}, \texttt{OrderRepository.php} \\
+        Tải tệp nguy hiểm & Kiểm tra MIME thật, \texttt{getimagesize()}, đổi tên hex và chặn thực thi bằng \texttt{.htaccess} & \texttt{Uploader.php}, \texttt{uploads/products/.htaccess} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Công nghệ lựa chọn và phân tích so sánh}
+
+\subsection{PHP 8.1+ thuần và thư viện PDO}
+
+Hệ thống sử dụng ngôn ngữ PHP phiên bản~8.1 trở lên theo hướng thuần mã nguồn, không phụ thuộc framework phía máy chủ. Việc bật kiểm tra kiểu nghiêm ngặt \texttt{declare(strict\_types=1)} ở đầu các tệp giúp phát hiện sớm sai lệch kiểu dữ liệu, kết hợp bộ nạp tự động theo chuẩn PSR-4 viết gọn trong \texttt{app/bootstrap.php} để tổ chức các lớp theo không gian tên rõ ràng.
+
+Để giao tiếp với cơ sở dữ liệu, đồ án chọn thư viện PDO thay vì phần mở rộng \texttt{mysqli} cũ hay nối chuỗi SQL trực tiếp~\cite{php_pdo}. PDO hỗ trợ Prepared Statement thật phía máy chủ dữ liệu, cho phép truyền tham số đặt tên dễ quản lý khi lọc nhiều điều kiện và cung cấp sẵn các phương thức điều phối giao dịch như \texttt{beginTransaction()}, \texttt{commit()} và \texttt{rollBack()} phục vụ bài toán đặt hàng đồng thời.
+
+\subsection{Hệ quản trị cơ sở dữ liệu MySQL (InnoDB)}
+
+Tầng lưu trữ sử dụng MySQL cấu hình bộ mã \texttt{utf8mb4\_unicode\_ci} để hiển thị đầy đủ tiếng Việt có dấu và chọn engine InnoDB cho cả 4~bảng dữ liệu~\cite{mysql_innodb}. Khác với engine MyISAM trước đây chỉ khóa toàn bảng và không hỗ trợ khóa ngoại, InnoDB bảo đảm tính chất ACID của giao dịch, kiểm tra ràng buộc khóa ngoại ở mức cơ sở dữ liệu và hỗ trợ khóa từng dòng riêng lẻ thông qua câu lệnh \texttt{SELECT ... FOR UPDATE}.
+
+Nhờ cơ chế khóa mức dòng của InnoDB, hai khách hàng đặt mua cùng một mẫu laptop tại cùng thời điểm được xử lý tuần tự theo mã sản phẩm tăng dần, tránh triệt để tình trạng bán vượt tồn kho hoặc khóa chéo deadlock. Ngoài ra, hệ thống còn đánh các chỉ mục phù hợp trên tên máy, hãng sản xuất, giá bán, trạng thái đơn và mốc hoàn tất để tăng tốc độ lọc và tổng hợp doanh thu.
+
+\subsection{Bootstrap 5, Bootstrap Icons, Chart.js và Google Fonts}
+
+Ở tầng trình bày, giao diện sử dụng bộ khung Bootstrap~5.3.3 nạp qua mạng phân phối nội dung CDN kết hợp tệp tùy biến \texttt{assets/css/style.css} để thiết lập tông màu xanh navy chủ đạo cho cửa hàng bán laptop. Hệ thống lưới responsive của Bootstrap cùng thành phần Offcanvas giúp trang danh sách sản phẩm tự động chuyển thanh lọc từ cột bên trái trên máy tính thành ngăn kéo trượt gọn trên màn hình điện thoại.
+
+Đi kèm với bố cục giao diện, hệ thống tích hợp bộ biểu tượng Bootstrap Icons~1.11.3, phông chữ \texttt{Roboto} cho khu vực khách hàng và phông chữ \texttt{Be Vietnam Pro} tối ưu dấu tiếng Việt cho khu vực quản trị qua Google Fonts. Tại trang tổng quan và báo cáo quản trị, thư viện Chart.js~4.4.3 cùng tệp \texttt{assets/js/admin-charts.js} trực quan hóa doanh thu theo ngày, tháng hoặc năm từ dữ liệu JSON an toàn.
+
+\subsection{So sánh và lý do lựa chọn công nghệ}
+
+Việc chốt bộ công nghệ PHP~8.1+ thuần, MySQL InnoDB và Bootstrap~5 xuất phát từ sự cân nhắc giữa mục tiêu môn học, đặc thù dữ liệu thương mại điện tử và khả năng làm chủ toàn bộ mã nguồn của nhóm thực hiện. So sánh cụ thể với các phương án thay thế phổ biến được trình bày tại Bảng~\ref{tab:tech_comparison}.
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh công nghệ lựa chọn với các giải pháp thay thế phổ biến}\label{tab:tech_comparison}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l l X X}
+        \toprule
+        \textbf{Thành phần} & \textbf{Công nghệ chọn} & \textbf{Phương án so sánh} & \textbf{Lý do lựa chọn} \\
+        \midrule
+        Back-end & PHP~8.1+ thuần và PDO & Node.js hoặc Python & Phù hợp trọng tâm học phần, triển khai ngay trên XAMPP không cần cài runtime riêng và làm chủ từng dòng bảo mật. \\
+        Cơ sở dữ liệu & MySQL InnoDB & PostgreSQL hoặc MongoDB & Dữ liệu đơn hàng cần khóa ngoại và giao dịch ACID chặt hơn MongoDB; sẵn có trong XAMPP cùng phpMyAdmin trực quan hơn PostgreSQL. \\
+        Front-end & Bootstrap~5.3.3 & Tailwind CSS hoặc CSS thuần & Nhanh hơn viết CSS thuần toàn bộ và không cần bước biên dịch phức tạp như Tailwind CSS khi ghép vào tệp PHP thuần. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Từ phân tích trên có thể thấy bộ công nghệ lựa chọn vừa đáp ứng đầy đủ yêu cầu kỹ thuật của một website bán laptop nhiều tiêu chí lọc và giao dịch chặt chẽ, vừa giữ kiến trúc gọn nhẹ để sinh viên trực tiếp kiểm soát từng lớp xử lý từ trình duyệt xuống cơ sở dữ liệu. Đây là nền tảng để nhóm tiến hành phân tích yêu cầu và thiết kế hệ thống chi tiết ở Chương~3.
+
+% =====================================================================
+% CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+% =====================================================================
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+
+\section{Phân tích yêu cầu và ca sử dụng}
+
+\subsection{Bảng yêu cầu chức năng và phi chức năng}
+
+Dựa trên đề bài và phạm vi triển khai thực tế của hệ thống TechLaptop, tập yêu cầu chức năng được chuẩn hóa thành 12~nhóm nghiệp vụ chính trải đều cho cả phân hệ khách hàng lẫn phân hệ quản trị viên, như liệt kê tại Bảng~\ref{tab:func_req}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp yêu cầu chức năng của website bán laptop TechLaptop}\label{tab:func_req}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\linewidth}{c l l X}
+        \toprule
+        \textbf{Mã} & \textbf{Chức năng} & \textbf{Tác nhân} & \textbf{Mô tả nghiệp vụ cốt lõi} \\
+        \midrule
+        FR01 & Trang chủ & Khách, User & Hiển thị 7~hãng, 7~nhu cầu sử dụng, khối sản phẩm nổi bật và mới cập nhật. \\
+        FR02 & Tìm kiếm và lọc & Khách, User & Tìm theo tên, CPU, mô tả; lọc 10~tiêu chí kết hợp; phân trang 12~mẫu mỗi trang; Offcanvas di động. \\
+        FR03 & Chi tiết sản phẩm & Khách, User & Hiển thị ảnh, giá bán, tồn kho, lưới thông số kỹ thuật, mô tả, máy liên quan và báo lỗi 404 nếu không hợp lệ. \\
+        FR04 & Giỏ hàng Session & Khách, User & Thêm vào giỏ, mua ngay, tăng giảm hoặc xóa mặt hàng; đồng bộ giá và tồn kho từ MySQL. \\
+        FR05 & Đặt hàng và thanh toán & User & Xác nhận thông tin nhận hàng, chọn COD hoặc thanh toán trực tuyến giả lập, trừ kho bằng PDO Transaction. \\
+        FR06 & Đơn hàng cá nhân & User & Xem lịch sử và chi tiết đơn của chính tài khoản, tự hủy đơn đang ở trạng thái chờ xử lý. \\
+        FR07 & Tài khoản và hồ sơ & Khách, User, Admin & Đăng ký quyền \texttt{user}, đăng nhập, đăng xuất qua \texttt{POST}, cập nhật hồ sơ và đổi mật khẩu. \\
+        FR08 & Tổng quan quản trị & Admin & Theo dõi số lượng sản phẩm, tài khoản, đơn hàng, tổng doanh thu, biểu đồ 30~ngày và máy sắp hết hàng. \\
+        FR09 & Quản lý sản phẩm & Admin & Thêm, sửa, tải ảnh an toàn; xóa vật lý máy chưa bán hoặc chuyển ngừng kinh doanh nếu đã từng bán. \\
+        FR10 & Quản lý đơn hàng & Admin & Lọc theo trạng thái, ngày, từ khóa; cập nhật trạng thái một chiều và hoàn lại tồn kho khi hủy đơn. \\
+        FR11 & Quản lý người dùng & Admin & Tìm kiếm, xem danh sách tài khoản kèm tổng số đơn hàng đã đặt theo từng người dùng. \\
+        FR12 & Thống kê doanh thu & Admin & Thống kê doanh thu các đơn hoàn tất đã thanh toán theo ngày, tháng hoặc năm qua biểu đồ Chart.js. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Song song với các tính năng nghiệp vụ, hệ thống phải đáp ứng năm nhóm yêu cầu phi chức năng về hiệu năng, bảo mật, toàn vẹn dữ liệu, giao diện đa thiết bị và khả năng bảo trì mã nguồn được tổng hợp tại Bảng~\ref{tab:nonfunc_req}.
+
+\begin{table}[H]
+    \centering
+    \caption{Các yêu cầu phi chức năng của hệ thống}\label{tab:nonfunc_req}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{c l X}
+        \toprule
+        \textbf{Mã} & \textbf{Tiêu chí} & \textbf{Yêu cầu kỹ thuật cụ thể} \\
+        \midrule
+        NFR01 & Toàn vẹn giao dịch & Đặt hàng, hủy đơn và chuyển trạng thái phải chạy trong PDO Transaction, khóa dòng chống âm kho. \\
+        NFR02 & Bảo mật OWASP & Chống SQL Injection, XSS, CSRF, Session Fixation, IDOR và ngăn tải lên tệp kịch bản nguy hiểm. \\
+        NFR03 & Giao diện responsive & Hiển thị nhất quán tiếng Việt bằng Bootstrap~5 trên máy tính và điện thoại, không vỡ bố cục. \\
+        NFR04 & Độ tin cậy & Ghi nhật ký lỗi kết nối cơ sở dữ liệu vào tệp log thay vì làm lộ thông tin kỹ thuật ra màn hình. \\
+        NFR05 & Khả năng bảo trì & Mã nguồn PHP~8.1+ tách 4~tầng rõ ràng kết hợp PRG, dễ kiểm tra chéo và mở rộng tính năng. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Phân quyền tác nhân và sơ đồ Use Case tổng quát}
+
+Hệ thống phân định ba vai trò tác nhân tương tác trực tiếp với ứng dụng. Khách vãng lai chỉ được phép duyệt danh mục, tìm kiếm, lọc cấu hình, xem chi tiết và thao tác giỏ hàng tạm trong Session. Khách hàng đã đăng nhập thừa kế toàn bộ quyền của khách vãng lai, đồng thời có thêm quyền đặt hàng, thanh toán giả lập, theo dõi hoặc hủy đơn hàng cá nhân và chỉnh sửa hồ sơ.
+
+Riêng Quản trị viên sử dụng tài khoản có vai trò \texttt{admin} để truy cập khu vực \texttt{admin/} được bảo vệ bởi \texttt{Auth::requireAdmin()}. Tác nhân này quản lý danh mục sản phẩm, tải ảnh lên máy chủ, điều phối trạng thái đơn hàng, tra cứu người dùng và theo dõi biểu đồ doanh thu. Mối quan hệ giữa các tác nhân và nhóm ca sử dụng chính được trực quan hóa tại Hình~\ref{fig:use_case_overview}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        uc/.style={draw=blue!45!black, ellipse, fill=blue!4, minimum width=3.5cm, minimum height=0.72cm, align=center, font=\scriptsize},
+        actorbox/.style={draw=black!75, thick, rounded corners=2pt, fill=gray!8, text width=2.4cm, minimum height=0.85cm, align=center, font=\footnotesize\bfseries},
+        sysbox/.style={draw=black!60, dashed, rounded corners=4pt, inner sep=10pt},
+        assoc/.style={draw=black!70, thick},
+        inherit/.style={-{Triangle[open, length=2.4mm]}, thick, draw=black!75}
+    ]
+        \node[uc] (u1) {Xem, tìm kiếm \& lọc laptop};
+        \node[uc, below=0.28cm of u1] (u2) {Quản lý giỏ hàng};
+        \node[uc, below=0.28cm of u2] (u3) {Đăng ký / Đăng nhập};
+        \node[uc, below=0.28cm of u3] (u4) {Đặt hàng \& Thanh toán};
+        \node[uc, below=0.28cm of u4] (u5) {Xem, hủy đơn \& Hồ sơ};
+        \node[uc, below=0.40cm of u5] (u6) {Quản lý sản phẩm \& Upload ảnh};
+        \node[uc, below=0.28cm of u6] (u7) {Quản lý đơn hàng \& Hoàn kho};
+        \node[uc, below=0.28cm of u7] (u8) {Xem Dashboard, User \& Doanh thu};
+
+        \draw[sysbox] ([xshift=-0.9cm, yshift=0.45cm]u1.north west) rectangle ([xshift=0.9cm, yshift=-0.35cm]u8.south east);
+        \node[font=\footnotesize\bfseries] at ([yshift=0.25cm]u1.north) {Hệ thống TechLaptop};
+
+        \node[actorbox, left=2.0cm of u2] (guest) {Khách\\vãng lai};
+        \node[actorbox, below=1.9cm of guest] (user) {Khách hàng\\(User)};
+        \node[actorbox, right=2.0cm of u7] (admin) {Quản trị viên\\(Admin)};
+
+        \draw[inherit] (user.north) -- (guest.south);
+
+        \draw[assoc] (guest.east) -- (u1.west);
+        \draw[assoc] (guest.east) -- (u2.west);
+        \draw[assoc] (guest.east) -- (u3.west);
+
+        \draw[assoc] (user.east) -- (u4.west);
+        \draw[assoc] (user.east) -- (u5.west);
+
+        \draw[assoc] (admin.west) -- (u3.east);
+        \draw[assoc] (admin.west) -- (u6.east);
+        \draw[assoc] (admin.west) -- (u7.east);
+        \draw[assoc] (admin.west) -- (u8.east);
+    \end{tikzpicture}
+    \caption{Sơ đồ Use Case tổng quát của hệ thống bán laptop TechLaptop}\label{fig:use_case_overview}
+\end{figure}
+
+\subsection{Đặc tả 3 ca sử dụng cốt lõi}
+
+Để làm rõ luồng dữ liệu, điều kiện ràng buộc và cách xử lý ngoại lệ ở tầng nghiệp vụ, ba ca sử dụng trọng tâm gồm đặt hàng và thanh toán, quản lý sản phẩm cùng quản lý đơn hàng được đặc tả chi tiết qua các bảng tiếp theo.
+
+Trước tiên, luồng đặt hàng và thanh toán là nghiệp vụ có tính nhạy cảm cao nhất vì liên quan trực tiếp đến đơn giá thanh toán và số lượng tồn kho khi nhiều khách mua cùng lúc. Bảng~\ref{tab:uc_checkout} mô tả đầy đủ quy trình xử lý của ca sử dụng này.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả Use Case đặt hàng và thanh toán}\label{tab:uc_checkout}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{l X}
+        \toprule
+        \textbf{Thuộc tính} & \textbf{Nội dung chi tiết} \\
+        \midrule
+        Tên ca sử dụng & Đặt hàng và thanh toán (\texttt{checkout.php}, \texttt{process-checkout.php}) \\
+        Tác nhân chính & Khách hàng đã đăng nhập (\texttt{user} hoặc \texttt{admin}) \\
+        Tiền điều kiện & Đã xác thực phiên đăng nhập; giỏ hàng Session có ít nhất 1~sản phẩm hợp lệ \\
+        Luồng sự kiện chính &
+        1. Khách mở trang xác nhận đơn, hệ thống đọc lại giá bán và tồn kho từ MySQL.\newline
+        2. Khách nhập hoặc chỉnh sửa họ tên, số điện thoại, địa chỉ và chọn phương thức \texttt{cod} hoặc \texttt{online\_sim}.\newline
+        3. Hệ thống kiểm tra CSRF, kiểm tra hợp lệ thông tin nhận hàng và mở PDO Transaction.\newline
+        4. Tầng Service sắp xếp mã sản phẩm tăng dần, khóa dòng bằng \texttt{FOR UPDATE}, tính lại tổng tiền, lưu bản ghi vào \texttt{orders} và \texttt{order\_details}, đồng thời trừ kho với điều kiện \texttt{stock >= qty}.\newline
+        5. Sau khi \texttt{commit()} thành công, hệ thống xóa giỏ hàng; nếu chọn \texttt{cod} thì chuyển tới trang thành công, nếu chọn \texttt{online\_sim} thì chuyển sang cổng thanh toán giả lập \texttt{payment-sim.php}. \\
+        Luồng ngoại lệ & Dữ liệu nhận hàng sai định dạng hoặc sản phẩm vừa hết hàng/ngừng bán sẽ kích hoạt \texttt{rollBack()}, giữ nguyên giỏ hàng và báo lỗi về lại trang đặt hàng. \\
+        Hậu điều kiện & Đơn hàng được ghi nhận nhất quán, tồn kho giảm đúng số lượng đặt mua. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Ca sử dụng thứ hai là quản lý danh mục sản phẩm phía quản trị viên, nơi xử lý đồng thời việc kiểm tra thông số kỹ thuật, tải ảnh an toàn qua lớp \texttt{Uploader} và bảo toàn lịch sử bán hàng khi xóa. Chi tiết ca sử dụng được trình bày tại Bảng~\ref{tab:uc_product_crud}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả Use Case quản lý sản phẩm phía quản trị}\label{tab:uc_product_crud}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{l X}
+        \toprule
+        \textbf{Thuộc tính} & \textbf{Nội dung chi tiết} \\
+        \midrule
+        Tên ca sử dụng & Quản lý sản phẩm CRUD (\texttt{admin/products.php}, \texttt{admin/product-form.php}) \\
+        Tác nhân chính & Quản trị viên (\texttt{Auth::requireAdmin()}) \\
+        Tiền điều kiện & Đăng nhập bằng tài khoản có vai trò \texttt{admin} \\
+        Luồng sự kiện chính &
+        1. Quản trị viên chọn thêm mới hoặc chỉnh sửa thông tin laptop trên biểu mẫu.\newline
+        2. Tệp \texttt{product-save.php} xác thực \texttt{POST} và CSRF, chuyển dữ liệu sang \texttt{ProductService::luuSanPham()}.\newline
+        3. Hệ thống kiểm tra tên, hãng, CPU, RAM, SSD, giá, tồn kho; nếu có tệp ảnh thì kiểm tra dung lượng tối đa 2~MB, chữ ký MIME bằng \texttt{finfo}, kích thước ảnh rồi lưu với tên ngẫu nhiên.\newline
+        4. Khi sửa sản phẩm và tải ảnh mới thành công, ảnh cũ được dọn sau khi lưu cơ sở dữ liệu hoàn tất.\newline
+        5. Khi xóa sản phẩm qua \texttt{product-delete.php}, hệ thống xóa hẳn kèm tệp ảnh nếu máy chưa từng phát sinh đơn, hoặc chuyển \texttt{is\_active = 0} nếu đã có trong \texttt{order\_details}. \\
+        Luồng ngoại lệ & Tệp giả mạo định dạng hoặc tham số vượt phạm vi bị từ chối kèm thông báo lỗi; nếu lưu cơ sở dữ liệu lỗi thì tệp ảnh vừa tải lên được xóa ngay. \\
+        Hậu điều kiện & Dữ liệu danh mục và tệp ảnh trên máy chủ luôn đồng bộ, không mất lịch sử đơn cũ. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Ca sử dụng cốt lõi thứ ba là quản lý và cập nhật trạng thái đơn hàng do quản trị viên thực hiện. Nghiệp vụ này kiểm soát luồng chuyển trạng thái một chiều, ràng buộc điều kiện hoàn tất theo phương thức thanh toán và hoàn kho tự động khi hủy đơn như đặc tả ở Bảng~\ref{tab:uc_order_manage}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả Use Case quản lý trạng thái đơn hàng}\label{tab:uc_order_manage}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{l X}
+        \toprule
+        \textbf{Thuộc tính} & \textbf{Nội dung chi tiết} \\
+        \midrule
+        Tên ca sử dụng & Quản lý đơn hàng (\texttt{admin/orders.php}, \texttt{admin/order-detail.php}) \\
+        Tác nhân chính & Quản trị viên (\texttt{Auth::requireAdmin()}) \\
+        Tiền điều kiện & Đăng nhập bằng tài khoản \texttt{admin}; đơn hàng tồn tại trong cơ sở dữ liệu \\
+        Luồng sự kiện chính &
+        1. Quản trị viên lọc danh sách đơn theo trạng thái, khoảng ngày hoặc từ khóa tìm kiếm.\newline
+        2. Mở chi tiết đơn hàng, chọn trạng thái tiếp theo và gửi yêu cầu tới \texttt{admin/actions/order-update.php}.\newline
+        3. \texttt{OrderService::updateOrderStatusAdmin()} mở Transaction, khóa dòng đơn hàng bằng \texttt{FOR UPDATE} và kiểm tra bước chuyển hợp lệ theo \texttt{ORDER\_TRANSITIONS}.\newline
+        4. Nếu chuyển sang \texttt{completed}, hệ thống ghi nhận \texttt{completed\_at}; riêng đơn \texttt{cod} tự động chuyển trạng thái thanh toán sang \texttt{paid}.\newline
+        5. Nếu chuyển sang \texttt{cancelled}, hệ thống cộng hoàn lại tồn kho theo thứ tự mã sản phẩm tăng dần và đổi \texttt{paid} thành \texttt{refunded} rồi \texttt{commit()}. \\
+        Luồng ngoại lệ & Chuyển ngược trạng thái cuối hoặc hoàn tất đơn \texttt{online\_sim} chưa thanh toán sẽ bị từ chối và giữ nguyên dữ liệu ban đầu. \\
+        Hậu điều kiện & Trạng thái đơn hàng, trạng thái thanh toán và tồn kho được cập nhật đồng bộ. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Quy tắc nghiệp vụ và luồng xử lý chính}
+
+\subsection{Các quy tắc nghiệp vụ cốt lõi}
+
+Để bảo đảm tính nhất quán giữa giao diện khách hàng, phân hệ quản trị và dữ liệu lưu trữ trong MySQL, toàn bộ quá trình xử lý tại tầng Service tuân thủ chặt chẽ chín quy tắc nghiệp vụ dưới đây:
+
+\begin{enumerate}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Không tin dữ liệu phía Client:} Giá bán hiện tại, tồn kho và tổng tiền đơn hàng luôn phải đọc lại và tính lại trực tiếp từ MySQL phía máy chủ thông qua \texttt{CartService} và \texttt{OrderService}.
+    \item \textbf{Bảo toàn lịch sử đơn hàng:} Bảng \texttt{order\_details} lưu cố định tên sản phẩm và đơn giá tại thời điểm đặt mua, giúp việc cập nhật giá bán sau này không làm sai lệch số liệu đơn hàng cũ.
+    \item \textbf{Thống nhất luồng mua ngay và thêm vào giỏ:} Cả hai nút trên trang chi tiết đều gửi yêu cầu về \texttt{actions/cart-add.php} với số lượng mặc định là 1; riêng nút mua ngay chuyển thẳng tới \texttt{checkout.php} hoặc trang đăng nhập nếu người dùng chưa có phiên.
+    \item \textbf{Đặt hàng qua Transaction và chống âm kho:} Mở PDO Transaction, khóa các dòng sản phẩm theo thứ tự mã tăng dần bằng \texttt{FOR UPDATE} để tránh deadlock, trừ kho kèm điều kiện \texttt{stock >= qty}, chỉ xóa giỏ hàng sau khi \texttt{commit()} và thực hiện \texttt{rollBack()} ngay nếu phát sinh lỗi.
+    \item \textbf{Tách biệt trạng thái đơn và trạng thái thanh toán:} Theo dõi độc lập tiến trình xử lý đơn hàng gồm năm trạng thái và tiến trình thanh toán gồm bốn trạng thái khác nhau.
+    \item \textbf{Ràng buộc chuyển trạng thái và hoàn kho:} Trạng thái đơn chỉ chuyển một chiều theo danh sách cho phép; đơn COD chuyển sang hoàn tất tự động cập nhật đã thanh toán và ghi \texttt{completed\_at}; đơn thanh toán trực tuyến giả lập phải ở trạng thái đã thanh toán mới được hoàn tất; khi hủy đơn phải hoàn lại tồn kho và chuyển trạng thái đã thu tiền sang hoàn tiền.
+    \item \textbf{Quy tắc tính doanh thu:} Chỉ tổng hợp các đơn thỏa đồng thời trạng thái hoàn tất và đã thanh toán, gom nhóm thống kê theo mốc thời gian \texttt{completed\_at}.
+    \item \textbf{Xóa mềm sản phẩm đã có giao dịch:} Không xóa vật lý các mẫu laptop đã tồn tại trong \texttt{order\_details} mà chuyển sang ngừng kinh doanh với \texttt{is\_active = 0}; chỉ xóa hẳn bản ghi kèm tệp ảnh khi sản phẩm chưa từng phát sinh đơn hàng.
+    \item \textbf{Kiểm soát quyền tạo tài khoản:} Biểu mẫu đăng ký công khai luôn gán cứng vai trò \texttt{user}, trong khi tài khoản quản trị mặc định được khởi tạo sẵn trong \texttt{database.sql}.
+\end{enumerate}
+
+\subsection{Lưu đồ đặt hàng bằng PDO Transaction}
+
+Khi khách hàng nhấn nút xác nhận đặt hàng tại \texttt{checkout.php}, yêu cầu \texttt{POST} được gửi tới tệp \texttt{process-checkout.php} trong thư mục \texttt{actions/} để gọi vào phương thức \texttt{placeOrder()} thuộc lớp \texttt{OrderService}. Điểm cốt lõi của thuật toán là sắp xếp tăng dần mảng mã sản phẩm bằng \texttt{ksort()} trước khi gọi \texttt{findByIdsForUpdate()}, bảo đảm hai giao dịch đồng thời luôn lấy khóa dòng theo cùng một thứ tự và loại bỏ nguy cơ khóa chéo deadlock. Toàn bộ trình tự kiểm tra, khóa dòng, ghi đơn và xử lý ngoại lệ được minh họa qua lưu đồ tại Hình~\ref{fig:checkout_flowchart}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        startstop/.style={draw=blue!45!black, thick, rounded corners=8pt, fill=blue!6, minimum width=4.6cm, minimum height=0.8cm, align=center, font=\footnotesize\bfseries},
+        proc/.style={draw=blue!45!black, thick, rounded corners=2pt, fill=gray!5, text width=5.6cm, minimum height=0.82cm, align=center, font=\footnotesize},
+        dec/.style={draw=blue!45!black, thick, diamond, aspect=2.6, fill=blue!3, inner sep=1pt, text width=3.5cm, align=center, font=\footnotesize},
+        err/.style={draw=red!60!black, thick, rounded corners=2pt, fill=red!4, text width=3.7cm, minimum height=0.82cm, align=center, font=\footnotesize},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, draw=blue!45!black}
+    ]
+        \node[startstop] (s1) {Nhận \texttt{POST process-checkout.php}};
+        \node[dec, below=0.42cm of s1] (d1) {CSRF, Login \&\\địa chỉ hợp lệ?};
+        \node[err, right=1.35cm of d1] (e1) {Lưu flash lỗi, quay về\\\texttt{checkout.php}};
+
+        \node[proc, below=0.45cm of d1] (p1) {Lọc giỏ hàng, \texttt{ksort()} theo \texttt{product\_id}\\Mở \texttt{beginTransaction()} \& \texttt{FOR UPDATE}};
+        \node[dec, below=0.45cm of p1] (d2) {SP đang bán và\\\texttt{stock >= qty}?};
+        \node[err, right=1.35cm of d2] (e2) {\texttt{rollBack()}, giữ nguyên\\giỏ hàng \& báo lỗi};
+
+        \node[proc, below=0.45cm of d2] (p2) {Tính giá từ MySQL, ghi \texttt{orders}, \texttt{order\_details}\\Trừ kho (\texttt{stock >= qty}) và gọi \texttt{commit()}};
+        \node[proc, below=0.42cm of p2] (p3) {Xóa \texttt{\$\_SESSION['cart']}, điều hướng theo\\phương thức \texttt{cod} hay \texttt{online\_sim}};
+        \node[startstop, below=0.42cm of p3] (s2) {Kết thúc giao dịch đặt hàng};
+
+        \draw[arr] (s1) -- (d1);
+        \draw[arr] (d1) -- node[above, font=\scriptsize] {Sai} (e1);
+        \draw[arr] (d1) -- node[left, font=\scriptsize] {Đúng} (p1);
+        \draw[arr] (p1) -- (d2);
+        \draw[arr] (d2) -- node[above, font=\scriptsize] {Không} (e2);
+        \draw[arr] (d2) -- node[left, font=\scriptsize] {Đủ} (p2);
+        \draw[arr] (p2) -- (p3);
+        \draw[arr] (p3) -- (s2);
+    \end{tikzpicture}
+    \caption{Lưu đồ xử lý đặt hàng an toàn bằng PDO Transaction}\label{fig:checkout_flowchart}
+\end{figure}
+
+\subsection{Sơ đồ chuyển trạng thái đơn hàng và thanh toán}
+
+Hệ thống quản lý tách biệt hai vòng đời trạng thái là tiến trình giao nhận đơn hàng (\texttt{status}) và tiến trình thu tiền (\texttt{payment\_status}). Đối với tiến trình đơn hàng, hằng số \texttt{ORDER\_TRANSITIONS} trong \texttt{config/config.php} chỉ cho phép chuyển tiến một chiều từ \texttt{pending} qua \texttt{confirmed}, \texttt{shipping} tới \texttt{completed}; hai trạng thái cuối là \texttt{completed} và \texttt{cancelled} không thể chuyển đổi sang bất kỳ trạng thái nào khác. Khách hàng chỉ được tự hủy ở trạng thái \texttt{pending}, trong khi quản trị viên có thể hủy đơn tại ba trạng thái đầu kèm cơ chế hoàn kho tự động.
+
+Về phía thanh toán, đơn \texttt{cod} khởi tạo ở trạng thái \texttt{unpaid} và tự chuyển thành \texttt{paid} ngay thời điểm quản trị viên xác nhận \texttt{completed}. Với đơn \texttt{online\_sim}, khách hàng thao tác tại \texttt{payment-sim.php} để ghi nhận \texttt{paid} hoặc \texttt{failed} (cho phép thanh toán lại nếu chưa bị hủy); trường hợp hủy một đơn đã thu tiền sẽ tự động chuyển sang \texttt{refunded}. Toàn bộ các chuyển đổi này được tổng hợp tại Hình~\ref{fig:order_state_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        st/.style={draw=blue!45!black, thick, rounded corners=4pt, fill=blue!4, text width=2.35cm, minimum height=0.88cm, align=center, font=\footnotesize},
+        stend/.style={draw=blue!45!black, very thick, rounded corners=4pt, fill=green!8, text width=2.35cm, minimum height=0.88cm, align=center, font=\footnotesize\bfseries},
+        stcan/.style={draw=red!60!black, very thick, rounded corners=4pt, fill=red!6, text width=2.8cm, minimum height=0.88cm, align=center, font=\footnotesize\bfseries},
+        payst/.style={draw=black!65, thick, rounded corners=3pt, fill=gray!6, text width=2.35cm, minimum height=0.78cm, align=center, font=\scriptsize},
+        arr/.style={-{Stealth[length=2.1mm]}, thick, draw=blue!45!black},
+        canarr/.style={-{Stealth[length=2.1mm]}, thick, dashed, draw=red!65!black},
+        payarr/.style={-{Stealth[length=2.1mm]}, thick, draw=black!70}
+    ]
+        \node[font=\footnotesize\bfseries, anchor=west] at (-1.3, 1.0) {a) Luồng trạng thái đơn hàng (\texttt{status}):};
+        \node[st] (s_pen) at (0, 0) {\texttt{pending}\\Chờ xử lý};
+        \node[st, right=0.85cm of s_pen] (s_con) {\texttt{confirmed}\\Đã xác nhận};
+        \node[st, right=0.85cm of s_con] (s_shp) {\texttt{shipping}\\Đang giao};
+        \node[stend, right=0.85cm of s_shp] (s_cmp) {\texttt{completed}\\Hoàn tất};
+        \node[stcan, below=1.15cm of s_con] (s_can) {\texttt{cancelled}\\Đã hủy (hoàn kho)};
+
+        \draw[arr] (s_pen) -- (s_con);
+        \draw[arr] (s_con) -- (s_shp);
+        \draw[arr] (s_shp) -- (s_cmp);
+        \draw[canarr] (s_pen.south) |- node[pos=0.25, left, font=\scriptsize] {Khách/Admin} (s_can.west);
+        \draw[canarr] (s_con.south) -- node[right, font=\scriptsize] {Admin} (s_can.north);
+        \draw[canarr] (s_shp.south) |- node[pos=0.25, right, font=\scriptsize] {Admin} (s_can.east);
+
+        \node[font=\footnotesize\bfseries, anchor=west] at (-1.3, -2.55) {b) Luồng trạng thái thanh toán (\texttt{payment\_status}):};
+        \node[payst] (p_unp) at (0, -3.5) {\texttt{unpaid}\\Chưa thanh toán};
+        \node[payst, right=1.35cm of p_unp] (p_fail) {\texttt{failed}\\Thất bại};
+        \node[payst, right=1.35cm of p_fail] (p_paid) {\texttt{paid}\\Đã thanh toán};
+        \node[payst, right=1.35cm of p_paid] (p_ref) {\texttt{refunded}\\Đã hoàn tiền};
+
+        \draw[payarr] (p_unp) -- node[above, font=\scriptsize] {Lỗi} (p_fail);
+        \draw[payarr] (p_fail) -- node[above, font=\scriptsize] {Thử lại đạt} (p_paid);
+        \draw[payarr] (p_unp.north) to[out=22, in=158] node[above, font=\scriptsize] {COD hoàn tất / Online đạt} (p_paid.north);
+        \draw[payarr] (p_paid) -- node[above, font=\scriptsize] {Hủy đơn} (p_ref);
+    \end{tikzpicture}
+    \caption{Sơ đồ chuyển trạng thái đơn hàng và trạng thái thanh toán}\label{fig:order_state_diagram}
+\end{figure}
+
+\section{Thiết kế cơ sở dữ liệu quan hệ}
+
+\subsection{Sơ đồ thực thể kết hợp (ERD)}
+
+Cơ sở dữ liệu \texttt{laptop\_store} được thiết kế theo mô hình quan hệ chuẩn hóa trên MySQL InnoDB gồm bốn bảng là \texttt{users}, \texttt{products}, \texttt{orders} cùng với bảng chi tiết \texttt{order\_details}. Thay vì giữ liên kết nhiều--nhiều trực tiếp giữa đơn hàng và sản phẩm, bảng trung gian \texttt{order\_details} được tách riêng để lưu kèm tên sản phẩm và đơn giá tại thời điểm giao dịch, bảo đảm lịch sử hóa đơn không bị thay đổi khi quản trị viên cập nhật thông tin laptop về sau. Mối liên kết khóa chính và khóa ngoại giữa bốn thực thể được thể hiện tại Hình~\ref{fig:erd_diagram}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        tbl/.style={draw=blue!45!black, thick, rounded corners=2pt, fill=white, inner sep=0pt, font=\scriptsize},
+        rel/.style={thick, draw=blue!45!black}
+    ]
+        \node[tbl] (t_users) {
+            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{users}}}}} \\
+                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
+                \texttt{username} : \textit{VARCHAR(30)} (UNIQUE) \\
+                \texttt{password} : \textit{VARCHAR(255)} \\
+                \texttt{role} : \textit{ENUM('admin','user')} \\
+                \texttt{full\_name}, \texttt{email}, \texttt{phone}, \texttt{address} \\
+                \texttt{created\_at} : \textit{TIMESTAMP}
+            \end{tabular}
+        };
+
+        \node[tbl, right=1.6cm of t_users] (t_orders) {
+            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{orders}}}}} \\
+                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
+                \textbf{FK} \texttt{user\_id} : \textit{INT UNSIGNED} \\
+                \texttt{total\_price} : \textit{BIGINT UNSIGNED} \\
+                \texttt{status}, \texttt{payment\_method}, \texttt{payment\_status} \\
+                \texttt{receiver\_name}, \texttt{receiver\_phone}, \texttt{shipping\_address} \\
+                \texttt{created\_at}, \texttt{updated\_at}, \texttt{completed\_at}
+            \end{tabular}
+        };
+
+        \node[tbl, below=1.15cm of t_users] (t_products) {
+            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{products}}}}} \\
+                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
+                \texttt{name}, \texttt{brand}, \texttt{cpu}, \texttt{ram}, \texttt{ssd}, \texttt{gpu} \\
+                \texttt{screen\_size}, \texttt{refresh\_rate}, \texttt{needs} \\
+                \texttt{price} : \textit{BIGINT UNSIGNED} \\
+                \texttt{image}, \texttt{description}, \texttt{stock}, \texttt{is\_active} \\
+                \texttt{created\_at}, \texttt{updated\_at}
+            \end{tabular}
+        };
+
+        \node[tbl, below=1.15cm of t_orders] (t_details) {
+            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{order\_details}}}}} \\
+                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
+                \textbf{FK} \texttt{order\_id} : \textit{INT UNSIGNED} \\
+                \textbf{FK} \texttt{product\_id} : \textit{INT UNSIGNED} \\
+                \texttt{product\_name} : \textit{VARCHAR(200)} \\
+                \texttt{unit\_price} : \textit{BIGINT UNSIGNED} \\
+                \texttt{quantity}, \texttt{subtotal}
+            \end{tabular}
+        };
+
+        \draw[rel] (t_users.east) -- node[above, font=\scriptsize] {\texttt{1 : N}} (t_orders.west);
+        \draw[rel] (t_orders.south) -- node[right, font=\scriptsize] {\texttt{1 : N}} (t_details.north);
+        \draw[rel] (t_products.east) -- node[above, font=\scriptsize] {\texttt{1 : N}} (t_details.west);
+    \end{tikzpicture}
+    \caption{Sơ đồ thực thể kết hợp (ERD) của cơ sở dữ liệu \texttt{laptop\_store}}\label{fig:erd_diagram}
+\end{figure}
+
+\subsection{Đặc tả chi tiết 4 bảng dữ liệu}
+
+Bảng \texttt{users} lưu trữ thông tin đăng nhập, phân quyền và địa chỉ giao nhận mặc định của cả khách hàng lẫn quản trị viên, được đặc tả đầy đủ chín cột tại Bảng~\ref{tab:schema_users}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả cấu trúc bảng dữ liệu \texttt{users}}\label{tab:schema_users}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Ý nghĩa sử dụng} \\
+        \midrule
+        \texttt{id} & \texttt{INT UNSIGNED} & PK, \texttt{AUTO\_INCREMENT} & Mã định danh duy nhất người dùng. \\
+        \texttt{username} & \texttt{VARCHAR(30)} & \texttt{NOT NULL}, \texttt{UNIQUE} & Tên đăng nhập của tài khoản. \\
+        \texttt{password} & \texttt{VARCHAR(255)} & \texttt{NOT NULL} & Chuỗi băm mật khẩu bcrypt. \\
+        \texttt{role} & \texttt{ENUM('admin','user')} & \texttt{NOT NULL}, \texttt{'user'} & Vai trò phân quyền hệ thống. \\
+        \texttt{full\_name} & \texttt{VARCHAR(100)} & \texttt{NOT NULL} & Họ và tên đầy đủ của người dùng. \\
+        \texttt{email} & \texttt{VARCHAR(120)} & \texttt{NULL}, \texttt{UNIQUE} & Địa chỉ thư điện tử tùy chọn. \\
+        \texttt{phone} & \texttt{VARCHAR(15)} & \texttt{NULL} & Số điện thoại liên hệ giao hàng. \\
+        \texttt{address} & \texttt{VARCHAR(255)} & \texttt{NULL} & Địa chỉ nhận hàng mặc định. \\
+        \texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{CURRENT\_TIMESTAMP} & Thời điểm tạo tài khoản. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Bảng \texttt{products} lưu toàn bộ thông số kỹ thuật, giá bán, tồn kho và trạng thái kinh doanh của các mẫu laptop phục vụ lọc đa tiêu chí và quản trị kho, gồm 17~cột được đặc tả tại Bảng~\ref{tab:schema_products}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả cấu trúc bảng dữ liệu \texttt{products}}\label{tab:schema_products}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.04}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Ý nghĩa sử dụng} \\
+        \midrule
+        \texttt{id} & \texttt{INT UNSIGNED} & PK, \texttt{AUTO\_INCREMENT} & Mã định danh duy nhất sản phẩm. \\
+        \texttt{name} & \texttt{VARCHAR(200)} & \texttt{NOT NULL}, Index & Tên mẫu laptop hiển thị. \\
+        \texttt{brand} & \texttt{VARCHAR(20)} & \texttt{NOT NULL}, Index & Mã hãng sản xuất (\texttt{dell}, \texttt{asus}...). \\
+        \texttt{cpu} & \texttt{VARCHAR(100)} & \texttt{NOT NULL}, Index & Thông tin bộ vi xử lý. \\
+        \texttt{ram} & \texttt{SMALLINT UNSIGNED} & \texttt{NOT NULL} & Dung lượng RAM tính theo GB. \\
+        \texttt{ssd} & \texttt{SMALLINT UNSIGNED} & \texttt{NOT NULL} & Dung lượng ổ cứng SSD theo GB. \\
+        \texttt{gpu} & \texttt{VARCHAR(100)} & \texttt{NOT NULL}, \texttt{''} & Tên card đồ họa tích hợp hoặc rời. \\
+        \texttt{screen\_size} & \texttt{DECIMAL(3,1)} & \texttt{NOT NULL}, \texttt{0.0} & Kích thước màn hình theo inch. \\
+        \texttt{refresh\_rate} & \texttt{SMALLINT UNSIGNED} & \texttt{NOT NULL}, \texttt{0} & Tần số quét màn hình theo Hz. \\
+        \texttt{price} & \texttt{BIGINT UNSIGNED} & \texttt{NOT NULL} & Giá bán niêm yết tính theo đồng. \\
+        \texttt{image} & \texttt{VARCHAR(255)} & \texttt{NULL} & Đường dẫn ảnh tương đối trong \texttt{uploads/}. \\
+        \texttt{description} & \texttt{TEXT} & \texttt{NULL} & Bài viết mô tả chi tiết sản phẩm. \\
+        \texttt{needs} & \texttt{SET(7 giá trị)} & \texttt{NOT NULL}, \texttt{''} & Nhóm nhu cầu sử dụng của laptop. \\
+        \texttt{stock} & \texttt{INT UNSIGNED} & \texttt{NOT NULL}, \texttt{0} & Số lượng tồn kho hiện có. \\
+        \texttt{is\_active} & \texttt{TINYINT} & \texttt{NOT NULL}, \texttt{1} & Trạng thái mở bán (1) hay ngừng bán (0). \\
+        \texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{CURRENT\_TIMESTAMP} & Thời điểm tạo bản ghi sản phẩm. \\
+        \texttt{updated\_at} & \texttt{TIMESTAMP} & \texttt{ON UPDATE} & Thời điểm cập nhật gần nhất. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Bảng \texttt{orders} ghi nhận thông tin tổng quan đơn hàng, phương thức thanh toán, tiến trình xử lý và địa chỉ giao hàng cụ thể tại thời điểm đặt mua, gồm 12~cột như trình bày tại Bảng~\ref{tab:schema_orders}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả cấu trúc bảng dữ liệu \texttt{orders}}\label{tab:schema_orders}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Ý nghĩa sử dụng} \\
+        \midrule
+        \texttt{id} & \texttt{INT UNSIGNED} & PK, \texttt{AUTO\_INCREMENT} & Mã đơn hàng duy nhất. \\
+        \texttt{user\_id} & \texttt{INT UNSIGNED} & FK $\rightarrow$ \texttt{users(id)} & Mã tài khoản khách hàng đặt mua. \\
+        \texttt{total\_price} & \texttt{BIGINT UNSIGNED} & \texttt{NOT NULL} & Tổng giá trị đơn hàng theo đồng. \\
+        \texttt{status} & \texttt{ENUM(5 giá trị)} & \texttt{NOT NULL}, \texttt{'pending'} & Trạng thái giao nhận hiện tại của đơn. \\
+        \texttt{payment\_method} & \texttt{ENUM('cod','online\_sim')} & \texttt{NOT NULL} & Phương thức thanh toán khách chọn. \\
+        \texttt{payment\_status} & \texttt{ENUM(4 giá trị)} & \texttt{NOT NULL}, \texttt{'unpaid'} & Trạng thái thanh toán tách biệt. \\
+        \texttt{receiver\_name} & \texttt{VARCHAR(100)} & \texttt{NOT NULL} & Tên người nhận hàng thực tế. \\
+        \texttt{receiver\_phone} & \texttt{VARCHAR(15)} & \texttt{NOT NULL} & Số điện thoại nhận hàng. \\
+        \texttt{shipping\_address} & \texttt{VARCHAR(255)} & \texttt{NOT NULL} & Địa chỉ giao hàng cụ thể. \\
+        \texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{CURRENT\_TIMESTAMP} & Thời điểm khởi tạo đơn hàng. \\
+        \texttt{updated\_at} & \texttt{TIMESTAMP} & \texttt{ON UPDATE} & Thời điểm thay đổi thông tin gần nhất. \\
+        \texttt{completed\_at} & \texttt{DATETIME} & \texttt{NULL} & Mốc hoàn tất đơn phục vụ thống kê. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Cuối cùng, bảng \texttt{order\_details} lưu từng dòng sản phẩm thuộc một đơn hàng gồm bảy cột như đặc tả tại Bảng~\ref{tab:schema_order_details}. Các cột \texttt{product\_name} và \texttt{unit\_price} được sao chép cố định ngay trong Transaction đặt hàng nhằm giữ nguyên giá trị lịch sử hóa đơn.
+
+\begin{table}[H]
+    \centering
+    \caption{Đặc tả cấu trúc bảng dữ liệu \texttt{order\_details}}\label{tab:schema_order_details}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.06}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Ý nghĩa sử dụng} \\
+        \midrule
+        \texttt{id} & \texttt{INT UNSIGNED} & PK, \texttt{AUTO\_INCREMENT} & Mã dòng chi tiết đơn hàng. \\
+        \texttt{order\_id} & \texttt{INT UNSIGNED} & FK $\rightarrow$ \texttt{orders(id)} & Mã đơn hàng chứa mặt hàng này. \\
+        \texttt{product\_id} & \texttt{INT UNSIGNED} & FK $\rightarrow$ \texttt{products(id)} & Mã laptop tương ứng tại bảng \texttt{products}. \\
+        \texttt{product\_name} & \texttt{VARCHAR(200)} & \texttt{NOT NULL} & Tên sản phẩm cố định lúc đặt mua. \\
+        \texttt{unit\_price} & \texttt{BIGINT UNSIGNED} & \texttt{NOT NULL} & Đơn giá cố định lúc đặt mua. \\
+        \texttt{quantity} & \texttt{INT UNSIGNED} & \texttt{NOT NULL} & Số lượng đặt mua của sản phẩm. \\
+        \texttt{subtotal} & \texttt{BIGINT UNSIGNED} & \texttt{NOT NULL} & Thành tiền dòng bằng đơn giá nhân số lượng. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Khóa ngoại, ràng buộc toàn vẹn và chỉ mục}
+
+Để ngăn dữ liệu mồ côi và tăng tốc các truy vấn lọc phức tạp trên nhiều tiêu chí, hệ thống thiết lập ba khóa ngoại kết hợp hai khóa duy nhất cùng mười chỉ mục phụ ở mức InnoDB. Đặc biệt, toàn bộ các trường tiền tệ đều dùng kiểu số nguyên không dấu \texttt{BIGINT UNSIGNED} nhằm tránh sai số làm tròn của số thực dấu phẩy động, trong khi chính sách \texttt{ON DELETE RESTRICT} chặn xóa nhầm tài khoản hay laptop đã phát sinh giao dịch. Danh sách ràng buộc và chỉ mục được tổng hợp tại Bảng~\ref{tab:fk_indexes}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp khóa ngoại, khóa duy nhất và chỉ mục tối ưu trong cơ sở dữ liệu}\label{tab:fk_indexes}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{2.9cm} X}
+        \toprule
+        \textbf{Bảng} & \textbf{Tên ràng buộc / chỉ mục} & \textbf{Cột áp dụng} & \textbf{Tác dụng kỹ thuật} \\
+        \midrule
+        \texttt{users} & \texttt{uq\_users\_username},\newline\texttt{uq\_users\_email} & \texttt{username},\newline\texttt{email} & Chặn đăng ký trùng tên tài khoản hoặc trùng email. \\
+        \texttt{products} & \texttt{idx\_products\_active\_price} & \texttt{is\_active}, \texttt{price} & Tăng tốc lọc sản phẩm đang bán theo khoảng giá. \\
+        \texttt{products} & \texttt{idx\_products\_name}, \texttt{cpu},\newline\texttt{brand}, \texttt{created} & \texttt{name}, \texttt{cpu},\newline\texttt{brand}, \texttt{created\_at} & Tối ưu tìm kiếm từ khóa, lọc hãng và lấy sản phẩm mới nhất. \\
+        \texttt{orders} & \texttt{fk\_orders\_user} & \texttt{user\_id} $\rightarrow$ \texttt{users(id)} & \texttt{RESTRICT} khi xóa, bảo toàn đơn hàng của người dùng. \\
+        \texttt{orders} & \texttt{idx\_orders\_user}, \texttt{created},\newline\texttt{idx\_orders\_revenue} & \texttt{user\_id}, \texttt{created\_at},\newline\texttt{status},\newline\texttt{payment\_status},\newline\texttt{completed\_at} & Tăng tốc xem đơn cá nhân và tổng hợp doanh thu theo kỳ. \\
+        \texttt{order\_details} & \texttt{fk\_order\_details\_order},\newline\texttt{idx\_order\_details\_order} & \texttt{order\_id} $\rightarrow$ \texttt{orders(id)} & \texttt{CASCADE} xóa dòng chi tiết nếu xóa đơn cha. \\
+        \texttt{order\_details} & \texttt{fk\_order\_details\_product},\newline\texttt{idx\_order\_details\_product} & \texttt{product\_id} $\rightarrow$ \texttt{products(id)} & \texttt{RESTRICT} buộc dùng xóa mềm cho laptop đã bán. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Thiết kế bộ dữ liệu mẫu}
+
+Tệp \texttt{database.sql} tích hợp sẵn bộ dữ liệu khởi tạo phục vụ kiểm thử ngay sau khi cài đặt mà không cần nhập liệu thủ công. Về tài khoản, hệ thống tạo sẵn hai bản ghi gồm tài khoản mẫu \texttt{khach\_mau} gắn với 18~đơn hàng lịch sử cùng chuỗi mật khẩu không hợp lệ để không thể đăng nhập, và tài khoản quản trị mặc định \texttt{admin} băm mật khẩu bcrypt phục vụ đăng nhập vào khu vực quản trị.
+
+Về danh mục hàng hóa và giao dịch, bộ dữ liệu cung cấp 30~mẫu laptop thuộc 7~hãng sản xuất với đủ cấu hình từ văn phòng đến gaming đồ họa, cài sẵn các tình huống biên như sản phẩm mã~12 hết hàng với \texttt{stock = 0} và sản phẩm mã~15 ngừng kinh doanh với \texttt{is\_active = 0}. Đi kèm là 18~đơn hàng cùng 22~dòng chi tiết, trong đó 13~đơn hoàn tất và đã thanh toán tạo tổng doanh thu mẫu đạt 397.930.000~đ, còn năm đơn lại chia vào các trạng thái chờ xử lý, đã xác nhận, đang giao, đã hủy hoàn tiền và thanh toán thất bại. Mốc thời gian các đơn hàng được tính động theo \texttt{DATE\_SUB(NOW(), INTERVAL ...)} để biểu đồ doanh thu 30~ngày luôn hiển thị dữ liệu trực quan ở bất kỳ thời điểm nghiệm thu nào.
+
+\section{Thiết kế giao diện và trải nghiệm người dùng}
+
+\subsection{Bảng màu và bố cục Responsive (Mobile-first)}
+
+Giao diện TechLaptop hướng tới phong cách thương mại điện tử bán thiết bị công nghệ chững chạc, ưu tiên khả năng đọc rõ thông số cấu hình và giá bán trên nền sáng. Hệ thống dùng tông xanh navy làm màu nhận diện thương hiệu ở thanh điều hướng và các nút hành động chính, kết hợp màu đỏ nổi bật cho đơn giá sản phẩm cùng thuộc tính \texttt{tabular-nums} giúp các chữ số thẳng hàng khi đối chiếu nhiều mức giá. Quy chuẩn màu sắc và phông chữ thực tế được tổng hợp tại Bảng~\ref{tab:color_palette}.
+
+\begin{table}[H]
+    \centering
+    \caption{Quy chuẩn bảng màu và phông chữ giao diện hệ thống}\label{tab:color_palette}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Thành phần} & \textbf{Mã màu / Phông} & \textbf{Phân hệ} & \textbf{Mục đích sử dụng} \\
+        \midrule
+        Màu chủ đạo & \texttt{\#0d2e59} / \texttt{\#092040} & Khách hàng & Thanh điều hướng trên cùng, banner giới thiệu và nút hành động chính. \\
+        Nền và chữ chính & \texttt{\#f8f9fa} / \texttt{\#212529} & Khách hàng & Nền xám nhạt dịu mắt làm nổi bật thẻ sản phẩm trắng và văn bản đen rõ nét. \\
+        Giá bán sản phẩm & \texttt{text-danger} (Bootstrap) & Khách hàng & Hiển thị giá bán màu đỏ nổi bật kèm \texttt{tabular-nums}. \\
+        Thanh bên quản trị & \texttt{\#0f2942} / \texttt{\#1d4ed8} & Quản trị & Sidebar rộng 250~px nền xanh đậm, tô xanh dương cho mục đang chọn. \\
+        Thẻ và viền quản trị & \texttt{\#ffffff} / \texttt{\#e2e8f0} & Quản trị & Khung thẻ thống kê phẳng trên nền sáng tạo bố cục gọn mắt. \\
+        Phông chữ & \texttt{Roboto} / \texttt{Be Vietnam Pro} & Toàn hệ thống & Hiển thị sắc nét tiếng Việt có dấu trên cả máy tính và điện thoại. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Về bố cục đa thiết bị, giao diện tận dụng hệ thống lưới 12~cột của Bootstrap~5 theo hướng ưu tiên thiết bị di động. Ở trang chủ \texttt{index.php}, lưới sản phẩm dùng cấu hình \texttt{row-cols-2 row-cols-lg-4} để hiển thị 2~thẻ mỗi hàng trên điện thoại và mở rộng lên 4~thẻ trên máy tính. Ở trang danh sách \texttt{products.php}, cột bộ lọc bên trái chiếm 3~phần khi màn hình đạt từ 992~px trở lên, và tự thu gọn vào ngăn kéo trượt \texttt{offcanvas-lg} mở qua nút bật bộ lọc khi thu nhỏ xuống màn hình di động. Tương tự, thanh điều hướng bên trái của phân hệ quản trị cũng tự chuyển sang menu xổ gọn ở phần đầu trang khi truy cập bằng điện thoại.
+
+\subsection{Phác thảo giao diện (Wireframes) các màn hình chính}
+
+Trước khi lập trình chi tiết bằng HTML và Bootstrap~5, bố cục các màn hình chính được phác thảo dạng khung dây để cố định thứ tự ưu tiên thông tin. Với phân hệ khách hàng, hai màn hình có tần suất sử dụng cao nhất là trang chủ và trang danh sách sản phẩm kèm bộ lọc được phác thảo tại Hình~\ref{fig:wireframe_client}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        frame/.style={draw=black!75, thick, fill=white},
+        blk/.style={draw=blue!45!black, fill=blue!5, align=center, font=\tiny},
+        hdr/.style={draw=blue!45!black, fill=blue!45!black, text=white, align=center, font=\tiny\bfseries},
+        card/.style={draw=black!50, fill=gray!8, align=center, font=\tiny}
+    ]
+        \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.35) {a) Trang chủ (\texttt{index.php})};
+        \draw[frame] (0, 0) rectangle (6.6, -5.8);
+        \node[hdr, minimum width=6.4cm, minimum height=0.48cm] at (3.3, -0.32) {TechLaptop | Ô tìm kiếm | Giỏ (0) | Tài khoản};
+        \node[hdr, minimum width=6.4cm, minimum height=0.95cm] at (3.3, -1.12) {Banner giới thiệu \& Nút Xem tất cả sản phẩm};
+        \node[blk, minimum width=6.4cm, minimum height=0.82cm] at (3.3, -2.1) {7 Logo hãng (Dell, ASUS...) \& 7 Nút nhu cầu};
+        \node[font=\tiny\bfseries, anchor=west] at (0.12, -2.72) {Laptop nổi bật (4~SP)};
+        \foreach \x in {0.15, 1.75, 3.35, 4.95} {
+            \node[card, minimum width=1.45cm, minimum height=1.25cm] at (\x+0.725, -3.5) {Ảnh\\Tên máy\\Giá đỏ};
+        }
+        \node[font=\tiny\bfseries, anchor=west] at (0.12, -4.35) {Laptop mới cập nhật (4~SP)};
+        \foreach \x in {0.15, 1.75, 3.35, 4.95} {
+            \node[card, minimum width=1.45cm, minimum height=0.8cm] at (\x+0.725, -4.9) {Thẻ SP};
+        }
+        \node[blk, minimum width=6.4cm, minimum height=0.35cm] at (3.3, -5.56) {Chân trang (Footer)};
+
+        \begin{scope}[xshift=7.4cm]
+            \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.35) {b) Danh sách \& Lọc (\texttt{products.php})};
+            \draw[frame] (0, 0) rectangle (6.6, -5.8);
+            \node[hdr, minimum width=6.4cm, minimum height=0.48cm] at (3.3, -0.32) {TechLaptop | Ô tìm kiếm | Giỏ | Tài khoản};
+            \node[blk, minimum width=1.65cm, minimum height=4.65cm, text width=1.55cm] at (0.92, -3.0) {\textbf{Bộ lọc}\\Hãng (7)\\Nhu cầu\\Mức giá\\CPU, GPU\\RAM, SSD\\Màn hình\\Tần số\\Còn hàng\\Nút Áp dụng\\Nút Xóa lọc};
+            \node[card, minimum width=4.6cm, minimum height=0.45cm] at (4.15, -0.88) {Tìm thấy N sản phẩm};
+            \foreach \y in {-1.85, -3.25} {
+                \foreach \x in {1.9, 3.45, 5.0} {
+                    \node[card, minimum width=1.4cm, minimum height=1.22cm] at (\x+0.7, \y) {Ảnh\\Tên máy\\Giá đỏ};
+                }
+            }
+            \node[blk, minimum width=4.6cm, minimum height=0.45cm] at (4.15, -4.55) {Phân trang (\texttt{<< 1 2 3 >>})};
+            \node[blk, minimum width=6.4cm, minimum height=0.35cm] at (3.3, -5.56) {Chân trang (Footer)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Phác thảo giao diện (Wireframes) trang chủ và trang danh sách sản phẩm}\label{fig:wireframe_client}
+\end{figure}
+
+Đối với luồng mua hàng và khu vực quản trị, giao diện được tinh giản để người dùng tập trung vào thao tác xác nhận đơn hoặc theo dõi chỉ số kinh doanh. Hình~\ref{fig:wireframe_admin} minh họa khung bố cục của trang chi tiết sản phẩm gắn với nút đặt mua và màn hình tổng quan của quản trị viên tại \texttt{admin/index.php}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        frame/.style={draw=black!75, thick, fill=white},
+        blk/.style={draw=blue!45!black, fill=blue!5, align=center, font=\tiny},
+        hdr/.style={draw=blue!45!black, fill=blue!45!black, text=white, align=center, font=\tiny\bfseries},
+        card/.style={draw=black!50, fill=gray!8, align=center, font=\tiny}
+    ]
+        \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.35) {a) Chi tiết laptop (\texttt{product-detail.php})};
+        \draw[frame] (0, 0) rectangle (6.6, -5.2);
+        \node[hdr, minimum width=6.4cm, minimum height=0.46cm] at (3.3, -0.3) {Thanh điều hướng \& Breadcrumb};
+        \node[card, minimum width=2.5cm, minimum height=2.45cm] at (1.35, -1.85) {Ảnh laptop\\kích thước lớn};
+        \node[blk, minimum width=3.65cm, minimum height=0.95cm, text width=3.5cm] at (4.65, -1.12) {\textbf{Tên laptop} | Tình trạng kho\\\textbf{Giá niêm yết màu đỏ}};
+        \node[blk, minimum width=3.65cm, minimum height=0.95cm, text width=3.5cm] at (4.65, -2.15) {Lưới thông số 3$\times$2\\CPU, RAM, SSD, GPU, Màn hình, Hz};
+        \node[hdr, minimum width=1.75cm, minimum height=0.45cm] at (3.7, -2.92) {Thêm vào giỏ};
+        \node[card, minimum width=1.75cm, minimum height=0.45cm] at (5.6, -2.92) {Mua ngay};
+        \node[blk, minimum width=6.4cm, minimum height=0.75cm] at (3.3, -3.65) {Nhãn nhu cầu \& Mô tả chi tiết sản phẩm};
+        \node[blk, minimum width=6.4cm, minimum height=0.68cm] at (3.3, -4.58) {Khối sản phẩm liên quan (cùng hãng)};
+
+        \begin{scope}[xshift=7.4cm]
+            \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.35) {b) Tổng quan quản trị (\texttt{admin/index.php})};
+            \draw[frame] (0, 0) rectangle (6.6, -5.2);
+            \node[hdr, minimum width=1.6cm, minimum height=5.0cm, text width=1.45cm] at (0.88, -2.6) {\textbf{TechLaptop}\\Tổng quan\\Sản phẩm\\Đơn hàng\\Người dùng\\Doanh thu\\---\\Xem cửa hàng\\Đăng xuất};
+            \node[card, minimum width=4.75cm, minimum height=0.46cm] at (4.15, -0.32) {Topbar: Tiêu đề trang \& Tên Admin};
+            \foreach \x/\lbl in {1.82/SP, 3.01/User, 4.20/Đơn, 5.39/Doanh thu} {
+                \node[blk, minimum width=1.08cm, minimum height=0.72cm] at (\x+0.54, -1.02) {\lbl};
+            }
+            \node[blk, minimum width=4.75cm, minimum height=1.55cm] at (4.15, -2.28) {Biểu đồ doanh thu 30~ngày gần nhất\\(\texttt{Chart.js})};
+            \node[card, minimum width=2.3cm, minimum height=1.55cm] at (2.92, -3.95) {Đơn hàng\\mới nhất};
+            \node[card, minimum width=2.3cm, minimum height=1.55cm] at (5.38, -3.95) {Sản phẩm\\sắp hết kho};
+            \node[card, minimum width=4.75cm, minimum height=0.3cm] at (4.15, -4.96) {Footer quản trị};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Phác thảo giao diện chi tiết sản phẩm và bảng điều khiển quản trị}\label{fig:wireframe_admin}
+\end{figure}
+
+% =====================================================================
+% CHƯƠNG 4: CÀI ĐẶT HỆ THỐNG VÀ KIỂM THỬ ĐÁNH GIÁ
+% =====================================================================
+\chapter{CÀI ĐẶT HỆ THỐNG VÀ KIỂM THỬ ĐÁNH GIÁ}
+
+\section{Môi trường triển khai và cấu trúc mã nguồn 4 tầng}
+
+\subsection{Môi trường cài đặt thử nghiệm}
+
+Hệ thống TechLaptop được cài đặt và kiểm thử trên môi trường máy chủ cục bộ XAMPP chạy hệ điều hành Windows, kết hợp trình chủ Web Apache, trình thông dịch PHP~8.5.13 và hệ quản trị cơ sở dữ liệu MySQL InnoDB qua cổng mặc định 3306. Thông số chi tiết các thành phần môi trường triển khai được tổng hợp tại Bảng~\ref{tab:dev_env}.
+
+\begin{table}[H]
+    \centering
+    \caption{Thông số môi trường triển khai và thử nghiệm hệ thống}\label{tab:dev_env}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l l X}
+        \toprule
+        \textbf{Thành phần} & \textbf{Phiên bản / Thông số} & \textbf{Vai trò và ghi chú cấu hình} \\
+        \midrule
+        Hệ điều hành & Windows 64-bit & Môi trường phát triển và chạy thử nghiệm cục bộ. \\
+        Web Server & Apache trong bộ XAMPP & Tiếp nhận yêu cầu HTTP, áp dụng quy tắc bảo vệ \texttt{.htaccess}. \\
+        Ngôn ngữ PHP & PHP~8.5.13 (tương thích 8.1+) & Bật \texttt{pdo\_mysql}, \texttt{fileinfo}, \texttt{mbstring}; tắt \texttt{APP\_DEBUG}. \\
+        Cơ sở dữ liệu & MySQL InnoDB (\texttt{utf8mb4}) & Tên CSDL \texttt{laptop\_store}, múi giờ \texttt{+07:00}. \\
+        Thư viện giao diện & Bootstrap~5.3.3, Icons~1.11.3, Chart.js~4.4.3 & Nạp qua CDN kèm phông \texttt{Roboto} và \texttt{Be Vietnam Pro}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Trong tệp \texttt{config/config.php}, thông số kết nối mặc định được gán cho máy cục bộ với máy chủ \texttt{127.0.0.1}, tài khoản \texttt{root} và cơ sở dữ liệu \texttt{laptop\_store}. Khi cần thay đổi thông tin kết nối riêng trên từng máy thành viên mà không ảnh hưởng tới kho mã nguồn chung, hệ thống tự động ưu tiên nạp tệp \texttt{config/database.local.php} đã được loại trừ khỏi Git. Đồng thời, hằng số \texttt{APP\_DEBUG = false} kết hợp \texttt{APP\_TIMEZONE = 'Asia/Ho\_Chi\_Minh'} bảo đảm không lộ thông báo lỗi kỹ thuật ra trình duyệt và giữ đồng bộ dấu thời gian đơn hàng.
+
+\subsection{Tổ chức cây thư mục và tệp cấu hình bảo mật}
+
+Toàn bộ mã nguồn được phân tách vật lý theo đúng kiến trúc 4~tầng đã thiết kế ở Chương~2, giúp phân rõ trang hiển thị, điểm tiếp nhận biểu mẫu, lớp xử lý nghiệp vụ và lớp truy vấn dữ liệu. Cấu trúc thư mục thực tế của dự án được trình bày trong khối mã nguồn dưới đây.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Cấu trúc thư mục mã nguồn theo kiến trúc 4~tầng của TechLaptop},label={lst:project_tree}]
+FINAL_PHP/
+|-- index.php, products.php, product-detail.php   # Tang 1 (GET): Kham pha SP
+|-- cart.php, checkout.php, payment-sim.php       # Tang 1 (GET): Gio & Thanh toan
+|-- login.php, register.php, profile.php          # Tang 1 (GET): Tai khoan
+|-- my-orders.php, order-detail.php, order-success.php
+|-- actions/                                      # Tang 1 (POST/PRG): Khach hang
+|-- admin/                                        # Tang 1 (GET/POST): Quan tri
+|   +-- actions/                                  # product-save, product-delete, order-update
+|-- app/
+|   |-- bootstrap.php                             # Nap config, PSR-4 autoload, session, e()
+|   |-- Core/                                     # Auth, Database, Security, Uploader
+|   |-- Services/                                 # AuthService, ProductService, CartService, OrderService
+|   +-- Repositories/                             # UserRepo, ProductRepo, OrderRepo, ReportRepository
+|-- config/config.php                             # Hang so cau hinh, danh muc, trang thai
+|-- views/                                        # layouts/ (header, footer) & components/
+|-- assets/                                       # css/style.css, js/, images/brands/
+|-- uploads/products/                             # Anh tai len (kem .htaccess chan PHP)
+|-- storage/logs/                                 # Nhat ky loi CSDL (error.log)
++-- database.sql                                  # Khoi tao 4 bang InnoDB & du lieu mau
+\end{lstlisting}
+\end{minipage}
+
+Để chặn người dùng truy cập trực tiếp qua giao thức HTTP vào các tệp cấu hình, mã nguồn lõi OOP hoặc nhật ký lỗi, dự án bố trí năm tệp \texttt{.htaccess} tại các thư mục trọng yếu. Bốn thư mục nội bộ gồm \texttt{app/}, \texttt{config/}, \texttt{views/} và \texttt{storage/logs/} khóa toàn bộ quyền truy cập trực tiếp từ bên ngoài bằng chỉ thị \texttt{Require all denied}. Riêng thư mục \texttt{uploads/products/} vẫn cho phép trình duyệt tải ảnh sản phẩm hợp lệ, nhưng vô hiệu hóa liệt kê danh sách tệp và chặn thực thi mọi tệp kịch bản nguy hiểm như tóm tắt tại Bảng~\ref{tab:htaccess_rules}.
+
+\begin{table}[H]
+    \centering
+    \caption{Cấu hình tệp \texttt{.htaccess} bảo vệ các thư mục nhạy cảm}\label{tab:htaccess_rules}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l l X}
+        \toprule
+        \textbf{Thư mục áp dụng} & \textbf{Chỉ thị cấu hình chính} & \textbf{Mục đích bảo mật} \\
+        \midrule
+        \texttt{app/}, \texttt{config/}, \texttt{views/} & \texttt{Options -Indexes}, \texttt{Require all denied} & Ngăn trình duyệt đọc trực tiếp tệp cấu hình, lớp lõi hay tệp giao diện mảnh. \\
+        \texttt{storage/logs/} & \texttt{Options -Indexes}, \texttt{Require all denied} & Bảo vệ tệp \texttt{error.log} khỏi bị đọc trộm thông tin kết nối cơ sở dữ liệu. \\
+        \texttt{uploads/products/} & \texttt{Options -Indexes -ExecCGI}, \texttt{FilesMatch} & Vẫn cho phép tải ảnh JPG/PNG/WebP nhưng cấm chạy \texttt{.php}, \texttt{.phtml}, \texttt{.cgi}, \texttt{.py}, \texttt{.exe}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Hiện thực các mô-đun cốt lõi}
+
+\subsection{Tầng lõi: Kết nối PDO Singleton và bảo mật}
+
+Tầng lõi nằm trong thư mục \texttt{app/Core/} đóng vai trò hạ tầng dùng chung cho toàn bộ hệ thống. Lớp \texttt{Database} triển khai mẫu Singleton qua thuộc tính tĩnh \texttt{\$connection} để tái sử dụng một kết nối PDO duy nhất trong suốt vòng đời xử lý một yêu cầu HTTP, thiết lập chế độ ném ngoại lệ \texttt{ERRMODE\_EXCEPTION}, kiểu trả về mảng kết hợp \texttt{FETCH\_ASSOC}, tắt giả lập Prepared Statement với \texttt{ATTR\_EMULATE\_PREPARES = false} và đồng bộ múi giờ \texttt{+07:00}. Khi phát sinh lỗi kết nối, ngoại lệ được ghi vào \texttt{storage/logs/error.log} thay vì hiển thị chi tiết kỹ thuật ra màn hình. Cách cài đặt phương thức kết nối và hàm thoát ký tự tìm kiếm được thể hiện tại Mã nguồn~\ref{lst:core_pdo_security}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP,caption={Khởi tạo kết nối PDO Singleton và hàm thoát ký tự LIKE trong \texttt{Database.php}},label={lst:core_pdo_security}]
+public static function getConnection(): PDO
+{
+    if (self::$connection !== null) {
+        return self::$connection;
+    }
+    $dsn = sprintf(
+        'mysql:host=%s;port=%d;dbname=%s;charset=%s',
+        DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
+    );
+    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ]);
+    $pdo->exec("SET time_zone = '+07:00'");
+    self::$connection = $pdo;
+    return self::$connection;
+}
+
+public static function escapeLike(string $value): string
+{
+    return str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $value);
+}
+\end{lstlisting}
+\end{minipage}
+
+Song hành cùng \texttt{Database}, hai lớp \texttt{Security} và \texttt{Auth} đảm nhiệm phần lớn chốt chặn bảo mật theo chuẩn OWASP. Lớp \texttt{Security} cung cấp \texttt{e()} mã hóa HTML chống XSS, \texttt{json()} mã hóa an toàn cho biểu đồ JavaScript, \texttt{requirePostCsrf()} kiểm tra phương thức \texttt{POST} và so sánh mã CSRF bằng \texttt{hash\_equals()}, cùng cơ chế thông báo tạm \texttt{flash()} và điều hướng \texttt{redirect()} phục vụ mẫu PRG. Lớp \texttt{Auth} quản lý phiên đăng nhập qua \texttt{\$\_SESSION['user']}, gọi hàm \texttt{session\_\-regenerate\_\-id()} cấp lại mã phiên mới khi đăng nhập hoặc đăng xuất, đồng thời cung cấp hai hàm \texttt{requireLogin()} và \texttt{requireAdmin()} chặn truy cập trái phép.
+
+\subsection{Tìm kiếm và lọc 10 tiêu chí an toàn}
+
+Trang danh sách \texttt{products.php} tiếp nhận tham số truy vấn \texttt{\$\_GET} và truyền sang phương thức \texttt{getCatalog()} thuộc lớp \texttt{ProductService}. Tại tầng Service, mọi giá trị lọc đều được ép kiểu và đối chiếu với các mảng hằng số hợp lệ khai báo trong tệp \texttt{config/config.php} như danh mục hãng, nhu cầu sử dụng, bốn khoảng giá, danh sách CPU, GPU cùng các mức RAM, SSD, màn hình và tần số quét. Sau khi làm sạch đầu vào và xác định trang hiện tại, Service gọi xuống phương thức \texttt{searchAndFilter()} của lớp sản phẩm với định mức 12~mẫu mỗi trang.
+
+Tại tầng Repository, phương thức \texttt{buildFilterWhere()} tự động lắp ghép điều kiện \texttt{WHERE} và mảng tham số ràng buộc an toàn. Từ khóa tìm kiếm đi qua phương thức \texttt{escapeLike()} thuộc lớp \texttt{Database} kèm mệnh đề \texttt{ESCAPE '!'}, bộ lọc nhiều hãng dùng mệnh đề \texttt{IN} với các tham số sinh động, bộ lọc nhiều nhu cầu dùng hàm \texttt{FIND\_IN\_SET} của MySQL trên cột kiểu \texttt{SET}, còn khoảng giá và thông số phần cứng gắn trực tiếp vào các tham số đặt tên như trình bày tại Mã nguồn~\ref{lst:filter_where}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP,caption={Xây dựng điều kiện lọc đa tiêu chí bằng Prepared Statement trong \texttt{ProductRepository.php}},label={lst:filter_where}]
+if (!empty($filters['q'])) {
+    $kw = '%' . Database::escapeLike((string)$filters['q']) . '%';
+    $where[] = "(p.name LIKE :q1 ESCAPE '!' OR p.cpu LIKE :q2 ESCAPE '!' OR p.description LIKE :q3 ESCAPE '!')";
+    $params[':q1'] = $params[':q2'] = $params[':q3'] = $kw;
+}
+if (!empty($filters['brand'])) {
+    $in = [];
+    foreach (array_values($filters['brand']) as $i => $brand) {
+        $k = ':brand_' . $i;
+        $in[] = $k;
+        $params[$k] = $brand;
+    }
+    $where[] = 'p.brand IN (' . implode(', ', $in) . ')';
+}
+if (!empty($filters['need'])) {
+    $needConds = [];
+    foreach (array_values($filters['need']) as $i => $need) {
+        $k = ':need_' . $i;
+        $needConds[] = "FIND_IN_SET({$k}, p.needs) > 0";
+        $params[$k] = $need;
+    }
+    $where[] = '(' . implode(' OR ', $needConds) . ')';
+}
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Giỏ hàng Session và đồng bộ dữ liệu từ cơ sở dữ liệu}
+
+Giỏ hàng phía khách hàng được lưu gọn trong \texttt{\$\_SESSION['cart']} dưới dạng mảng ánh xạ từ mã sản phẩm sang số lượng đặt mua. Hệ thống tuyệt đối không lưu đơn giá hay tổng tiền vào Session hoặc trường ẩn của biểu mẫu để tránh nguy cơ bị người dùng chỉnh sửa giá trên trình duyệt. Cả hai nút thêm vào giỏ và mua ngay trên trang chi tiết đều gửi về \texttt{actions/cart-add.php}, gọi \texttt{CartService::add()} kiểm tra sản phẩm còn mở bán và còn tồn kho trước khi cộng số lượng.
+
+Mỗi khi người dùng mở trang giỏ hàng \texttt{cart.php} hoặc trang xác nhận đặt hàng \texttt{checkout.php}, hệ thống gọi phương thức \texttt{getDetailedCart()} trong \texttt{CartService} để đọc danh sách mã sản phẩm từ Session rồi truy vấn một lần duy nhất qua hàm \texttt{findActiveByIds()}. Nhờ đó, đơn giá mới nhất luôn được lấy trực tiếp từ MySQL; các sản phẩm đã hết hàng hoặc ngừng kinh doanh tự động bị loại khỏi giỏ, còn số lượng đặt vượt quá tồn kho hiện tại được tự động điều chỉnh giảm về mức tồn tối đa kèm cảnh báo như tại Mã nguồn~\ref{lst:cart_sync}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP,caption={Đồng bộ đơn giá và tồn kho từ MySQL trong \texttt{CartService::getDetailedCart()}},label={lst:cart_sync}]
+$products = $this->productRepo->findActiveByIds(array_keys($rawCart));
+$items = [];
+$total = 0;
+foreach ($rawCart as $productId => $qty) {
+    $productId = (int)$productId;
+    $qty = (int)$qty;
+    if (!isset($products[$productId]) || (int)$products[$productId]['stock'] <= 0) {
+        unset($_SESSION['cart'][$productId]);
+        continue;
+    }
+    $product = $products[$productId];
+    $stock = (int)$product['stock'];
+    if ($qty > $stock) {
+        $qty = $stock;
+        $_SESSION['cart'][$productId] = $qty;
+    }
+    $unitPrice = (int)$product['price'];
+    $subtotal = $unitPrice * $qty;
+    $items[] = ['product' => $product, 'quantity' => $qty, 'unit_price' => $unitPrice, 'subtotal' => $subtotal];
+    $total += $subtotal;
+}
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Xử lý đặt hàng Transaction và hoàn kho}
+
+Nghiệp vụ đặt hàng trong \texttt{OrderService::placeOrder()} chịu trách nhiệm bảo đảm toàn vẹn số lượng tồn kho và tổng giá trị đơn hàng khi nhiều người mua thao tác đồng thời. Trước khi bắt đầu giao dịch, phương thức kiểm tra dữ liệu người nhận, lọc sạch giỏ hàng và gọi \texttt{ksort(\$cleanCart)} để cố định thứ tự tăng dần của mã sản phẩm, ngăn chặn tình huống hai giao dịch cùng khóa chéo tài nguyên gây deadlock.
+
+Bên trong khối \texttt{beginTransaction()}, hệ thống gọi \texttt{findByIdsForUpdate()} của lớp \texttt{ProductRepository} thực thi lệnh \texttt{SELECT ... FOR UPDATE} theo thứ tự \texttt{id} tăng dần nhằm khóa độc quyền các dòng sản phẩm liên quan cho tới khi giao dịch kết thúc. Tổng tiền được tính lại hoàn toàn từ cột \texttt{price} vừa khóa, tiếp theo tạo bản ghi trong \texttt{orders}, lưu chi tiết vào \texttt{order\_details} và gọi \texttt{decrementStock()} cập nhật trừ kho kèm điều kiện \texttt{stock >= ?} và kiểm tra \texttt{rowCount() === 1}. Chỉ khi toàn bộ các bước thành công, giao dịch mới gọi \texttt{commit()} và xóa giỏ hàng Session; mọi ngoại lệ phát sinh đều kích hoạt \texttt{rollBack()} như tại Mã nguồn~\ref{lst:checkout_tx}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP,caption={Đoạn xử lý khóa dòng và trừ kho an toàn trong \texttt{OrderService::placeOrder()}},label={lst:checkout_tx}]
+ksort($cleanCart);
+$this->pdo->beginTransaction();
+try {
+    $lockedProducts = $this->products->findByIdsForUpdate(array_keys($cleanCart));
+    foreach ($cleanCart as $productId => $qty) {
+        if (!isset($lockedProducts[$productId]) || $qty > (int)$lockedProducts[$productId]['stock']) {
+            throw new RuntimeException('San pham khong du ton kho.');
+        }
+        $unitPrice = (int)$lockedProducts[$productId]['price'];
+        $subtotal  = $unitPrice * $qty;
+        $totalPrice += $subtotal;
+    }
+    $orderId = $this->orders->createOrder($userId, $totalPrice, $paymentMethod, $receiverName, $receiverPhone, $shippingAddress);
+    foreach ($lineItems as $item) {
+        $this->orders->addOrderDetail($orderId, $item['product_id'], $item['product_name'], $item['unit_price'], $item['quantity'], $item['subtotal']);
+        if (!$this->products->decrementStock($item['product_id'], $item['quantity'])) {
+            throw new RuntimeException('Cap nhat ton kho that bai.');
+        }
+    }
+    $this->pdo->commit();
+    return $orderId;
+} catch (Throwable $e) {
+    if ($this->pdo->inTransaction()) {
+        $this->pdo->rollBack();
+    }
+    throw $e;
+}
+\end{lstlisting}
+\end{minipage}
+
+Cơ chế hoàn kho khi hủy đơn được triển khai đối xứng trong hai phương thức của \texttt{OrderService}: \texttt{cancelUserOrder()} dành cho khách hàng đối với đơn \texttt{pending} và \texttt{updateOrderStatusAdmin()} dành cho quản trị viên. Cả hai đều gom số lượng cần hoàn theo mã sản phẩm, sắp xếp tăng dần bằng \texttt{ksort()} rồi tăng lại tồn kho và chuyển trạng thái thanh toán từ \texttt{paid} sang \texttt{refunded} trong cùng một Transaction.
+
+\subsection{Tải ảnh an toàn và thống kê doanh thu}
+
+Ở phân hệ quản trị, quy trình tải ảnh sản phẩm do hàm \texttt{uploadProductImage()} trong lớp \texttt{Uploader} và \texttt{luuSanPham()} thuộc \texttt{ProductService} thực hiện, tách biệt hoàn toàn khâu kiểm tra nội dung tệp khỏi tên tệp người dùng gửi lên. Tệp tải lên phải có dung lượng tối đa 2~MB, vượt qua kiểm tra loại MIME thực bằng \texttt{finfo} thuộc nhóm JPG, PNG hoặc WebP, vượt qua kiểm tra ảnh hợp lệ từ $50\times50$ đến $8000\times8000$~điểm ảnh bằng \texttt{getimagesize()}, và được đổi tên thành chuỗi ngẫu nhiên 32~ký tự thập lục phân lưu vào thư mục \texttt{uploads/products/}. Khi cập nhật sản phẩm có ảnh mới, hệ thống chỉ xóa tệp ảnh cũ sau khi lệnh ghi cơ sở dữ liệu hoàn tất, đồng thời dọn ngay tệp mới nếu quá trình ghi cơ sở dữ liệu gặp lỗi.
+
+Đối với chức năng thống kê doanh thu tại trang tổng quan \texttt{admin/index.php} và trang báo cáo \texttt{admin/reports.php}, dữ liệu tổng hợp từ \texttt{ReportRepository} tuân thủ chặt quy tắc chỉ tính các đơn thỏa mãn \texttt{status = 'completed'} và \texttt{payment\_status = 'paid'}, loại bỏ hoàn toàn các đơn đang chờ, đã hủy hoặc thanh toán thất bại. Trên trang tổng quan, hàm \texttt{getRevenueLast30Days()} còn tự bù đủ 30~ngày liên tiếp bằng giá trị 0 cho những ngày không phát sinh đơn để biểu đồ đường không bị đứt đoạn. Trên trang báo cáo chi tiết, hàm \texttt{getRevenueByPeriod()} dùng biểu thức \texttt{match} ánh xạ chế độ nhóm theo ngày, tháng hoặc năm như ở Mã nguồn~\ref{lst:upload_report}, sau đó nhúng qua \texttt{Security::json()} để tệp \texttt{admin-charts.js} dựng biểu đồ bằng \texttt{Chart.js}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP,caption={Truy vấn thống kê doanh thu theo ngày/tháng/năm trong \texttt{ReportRepository.php}},label={lst:upload_report}]
+public function getRevenueByPeriod(string $groupBy, string $dateFrom, string $dateTo): array
+{
+    $groupBy = in_array($groupBy, ['day', 'month', 'year'], true) ? $groupBy : 'day';
+    $selectExpr = match ($groupBy) {
+        'month' => "DATE_FORMAT(completed_at, '%Y-%m') AS period_key, DATE_FORMAT(completed_at, '%m/%Y') AS period_label",
+        'year'  => 'CAST(YEAR(completed_at) AS CHAR) AS period_key, CAST(YEAR(completed_at) AS CHAR) AS period_label',
+        default => "DATE_FORMAT(completed_at, '%Y-%m-%d') AS period_key, DATE_FORMAT(completed_at, '%d/%m/%Y') AS period_label",
+    };
+    $toNext = (new DateTimeImmutable($dateTo))->modify('+1 day')->format('Y-m-d 00:00:00');
+    $sql = "SELECT {$selectExpr}, COUNT(*) AS order_count, COALESCE(SUM(total_price), 0) AS revenue
+            FROM orders
+            WHERE status = 'completed' AND payment_status = 'paid'
+              AND completed_at IS NOT NULL AND completed_at >= :from_dt AND completed_at < :to_next_dt
+            GROUP BY period_key, period_label ORDER BY period_key ASC";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([':from_dt' => $dateFrom . ' 00:00:00', ':to_next_dt' => $toNext]);
+    return $stmt->fetchAll();
+}
+\end{lstlisting}
+\end{minipage}
+
+\section{Kết quả giao diện và vận hành dữ liệu mẫu}
+
+Sau khi hoàn thiện mã nguồn theo kiến trúc bốn tầng và nạp dữ liệu khởi tạo từ \texttt{database.sql}, toàn bộ các màn hình của hai phân hệ Khách hàng và Quản trị viên được chạy thử trên XAMPP ở cả kích thước màn hình máy tính và điện thoại.
+
+Đối với phân hệ Khách hàng, trang chủ \texttt{index.php} hiển thị rõ ràng thanh điều hướng xanh navy tích hợp ô tìm kiếm từ khóa, bảy biểu tượng hãng sản xuất, bảy nút chọn nhanh theo nhu cầu cùng hai khối sản phẩm nổi bật và mới cập nhật. Khi thu hẹp xuống kích thước di động dưới 576~px, lưới thẻ laptop tự chuyển từ bốn cột xuống hai cột đều đặn và thanh điều hướng gộp gọn vào nút mở menu. Tại trang danh sách \texttt{products.php}, thanh bộ lọc bên trái cho phép kết hợp đồng thời mười tiêu chí lọc và tự chuyển thành ngăn kéo trượt khi xem trên thiết bị nhỏ. Kết quả hiển thị trang chủ và danh sách lọc được bố trí tại Hình~\ref{fig:ui_home_catalog}.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/ui_home_catalog.png}{
+        \includegraphics[width=0.92\linewidth]{images/ui_home_catalog.png}
+    }{
+        \fbox{\parbox[c][5.2cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế giao diện Trang chủ và Danh sách lọc\\(\texttt{WORD/QBC/images/ui\_home\_catalog.png})}}
+    }
+    \caption{Giao diện Trang chủ và trang danh sách tìm kiếm, lọc sản phẩm}\label{fig:ui_home_catalog}
+\end{figure}
+
+Tại màn hình chi tiết \texttt{product-detail.php}, thông tin kỹ thuật hiển thị dạng lưới 3$\times$2 kèm biểu tượng trực quan, tự động ẩn những ô chưa có dữ liệu; sản phẩm hết hàng như mẫu mã~12 tự động thay hai nút mua sắm bằng nút trạng thái vô hiệu hóa, còn sản phẩm ngừng kinh doanh ở mã~15 trả về trang báo lỗi 404 thân thiện. Trong luồng mua sắm, giỏ hàng \texttt{cart.php} cho phép tăng giảm số lượng và cập nhật tổng tiền khớp với MySQL, chuyển sang trang xác nhận \texttt{checkout.php} và cổng thanh toán giả lập \texttt{payment-sim.php} trước khi ghi nhận vào lịch sử đơn cá nhân tại \texttt{my-orders.php} như minh họa tại Hình~\ref{fig:ui_detail_checkout}.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/ui_detail_checkout.png}{
+        \includegraphics[width=0.92\linewidth]{images/ui_detail_checkout.png}
+    }{
+        \fbox{\parbox[c][5.0cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế giao diện Chi tiết sản phẩm và Thanh toán\\(\texttt{WORD/QBC/images/ui\_detail\_checkout.png})}}
+    }
+    \caption{Giao diện chi tiết sản phẩm, giỏ hàng và quy trình thanh toán}\label{fig:ui_detail_checkout}
+\end{figure}
+
+Về phía phân hệ Quản trị viên, sau khi đăng nhập bằng tài khoản quản trị mặc định, trang tổng quan \texttt{admin/index.php} hiển thị bốn thẻ thống kê gồm tổng sản phẩm, người dùng, tổng đơn hàng và doanh thu hoàn tất, đi kèm biểu đồ doanh thu 30~ngày gần nhất vẽ bằng \texttt{Chart.js}, danh sách đơn hàng gần đây và các mẫu laptop sắp hết kho. Các phân hệ quản lý sản phẩm kèm tải ảnh lên, quản lý trạng thái đơn hàng, tra cứu người dùng và trang báo cáo \texttt{reports.php} theo ngày, tháng, năm đều vận hành ổn định như minh họa tại Hình~\ref{fig:ui_admin_dashboard}.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/ui_admin_dashboard.png}{
+        \includegraphics[width=0.92\linewidth]{images/ui_admin_dashboard.png}
+    }{
+        \fbox{\parbox[c][5.0cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế Trang tổng quan và Thống kê doanh thu quản trị\\(\texttt{images/ui\_admin\_dashboard.png})}}
+    }
+    \caption{Giao diện Bảng điều khiển tổng quan và Thống kê doanh thu quản trị}\label{fig:ui_admin_dashboard}
+\end{figure}
+
+Kết quả đối chiếu số liệu vận hành thực tế trên dữ liệu mẫu của tệp \texttt{database.sql} được tổng hợp tại Bảng~\ref{tab:sample_operation}, khẳng định toàn bộ các truy vấn thống kê, lọc sản phẩm và xử lý biên hoạt động chính xác theo thiết kế.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả vận hành kiểm chứng trên bộ dữ liệu mẫu}\label{tab:sample_operation}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l l X}
+        \toprule
+        \textbf{Phạm vi kiểm chứng} & \textbf{Số liệu mẫu thực tế} & \textbf{Kết quả hiển thị và xử lý ghi nhận} \\
+        \midrule
+        Danh mục mở bán & 29/30 sản phẩm & Sản phẩm ngừng bán ở mã~15 (\texttt{is\_active = 0}) bị ẩn khỏi trang khách và trả mã~404 khi truy cập trực tiếp. \\
+        Cảnh báo hết hàng & Sản phẩm mã~12 (\texttt{stock = 0}) & Trang chi tiết hiển thị hết hàng và khóa nút đặt mua; không thể thêm vào giỏ hàng. \\
+        Doanh thu hoàn tất & 13/18 đơn đạt 397.930.000~đ & Chỉ cộng các đơn \texttt{completed} đã \texttt{paid}; 5~đơn ở trạng thái khác không bị tính nhầm vào doanh thu. \\
+        Phân trang danh sách & 29~SP với 12~SP/trang & Chia thành 3~trang hợp lệ (trang~1 và~2 đủ 12~SP, trang~3 còn 5~SP); lọc làm thay đổi đúng tổng số trang. \\
+        Tài khoản hệ thống & 2~tài khoản khởi tạo & \texttt{khach\_mau} gắn 18~đơn lịch sử không thể đăng nhập; \texttt{admin} truy cập được đầy đủ khu vực quản trị. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Kiểm thử hệ thống và đánh giá bảo mật}
+
+\subsection{Kiểm thử chức năng hộp đen}
+
+Nhóm thực hiện kiểm thử chức năng theo phương pháp hộp đen bằng cách nhập dữ liệu hợp lệ lẫn dữ liệu biên trên trình duyệt rồi đối chiếu kết quả hiển thị và trạng thái lưu trong MySQL. Quy trình kiểm thử bao phủ năm nhóm nghiệp vụ chính từ duyệt sản phẩm, xác thực tài khoản, xử lý giỏ hàng, đặt hàng thanh toán tới toàn bộ phân hệ quản trị viên, được tóm tắt theo từng nhóm tại Bảng~\ref{tab:blackbox_summary} và trình bày chi tiết từng kịch bản trong Phụ lục~B.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp các nhóm kịch bản kiểm thử chức năng hộp đen}\label{tab:blackbox_summary}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{4.3cm} X}
+        \toprule
+        \textbf{Nhóm chức năng} & \textbf{Phạm vi kiểm thử chính} & \textbf{Kết quả mong đợi và xác nhận} \\
+        \midrule
+        Sản phẩm và lọc & Tìm kiếm từ khóa, lọc kết hợp 10~tiêu chí, phân trang 12~SP, chi tiết $3\times2$, ca hết hàng và mã~404 & Trả đúng tập laptop khớp điều kiện; ẩn ô thông số trống; khóa nút mua ở mã~12 và báo 404 với mã~15 hoặc ID sai. \\
+        Tài khoản và hồ sơ & Đăng ký mới, chặn trùng tên hay email, kiểm tra mật khẩu yếu, đăng nhập, đăng xuất và sửa hồ sơ & Tài khoản đăng ký luôn gán vai trò \texttt{user}; từ chối mật khẩu dưới 8~ký tự hoặc thiếu chữ số; lưu hồ sơ và đổi mật khẩu chính xác. \\
+        Giỏ hàng Session & Thêm giỏ hàng, mua ngay khi chưa đăng nhập, tăng giảm số lượng, xóa dòng, kiểm tra vượt tồn kho & Mua ngay chưa đăng nhập tự chuyển về đăng nhập rồi quay lại thanh toán; tự kẹp số lượng về tồn kho tối đa và tính tổng theo MySQL. \\
+        Đặt hàng và đơn cá nhân & Đặt hàng COD, thanh toán giả lập đạt hoặc lỗi, thử lại thanh toán, tự hủy đơn chờ xử lý & Trừ kho đúng trong Transaction, bảo toàn giá tại \texttt{order\_details}; hủy đơn \texttt{pending} cộng hoàn lại tồn kho tương ứng. \\
+        Phân hệ quản trị & Thêm sửa sản phẩm kèm tải ảnh, xóa vật lý và xóa mềm, chuyển trạng thái đơn, thống kê doanh thu & Xóa mềm máy đã bán sang \texttt{is\_active = 0}; chặn hoàn tất đơn \texttt{online\_sim} chưa thanh toán; biểu đồ ngày, tháng, năm khớp tổng đơn \texttt{completed}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Bên cạnh kiểm thử luồng chạy giao diện, toàn bộ mã nguồn PHP sau các lần chỉnh sửa đều được kiểm tra cú pháp tự động bằng lệnh \texttt{php -l} nhằm bảo đảm không tồn tại lỗi cú pháp trước khi hợp nhất nhánh mã nguồn.
+
+\subsection{Đối chiếu ca kiểm thử bảo mật OWASP với mã nguồn}
+
+Để đánh giá mức độ an toàn của ứng dụng trước các kịch bản tấn công phổ biến theo chuẩn OWASP, nhóm tiến hành rà soát chéo từng nhóm nguy cơ bảo mật trực tiếp trên mã nguồn hiện tại của bốn tầng, kết hợp thử nghiệm gửi tham số độc hại, giả mạo yêu cầu và truy cập trái phép. Các chốt chặn bảo mật đối ứng trong mã nguồn được đối chiếu chi tiết tại Bảng~\ref{tab:owasp_mapping}.
+
+\begin{table}[H]
+    \centering
+    \caption{Đối chiếu kịch bản kiểm thử bảo mật OWASP với mã nguồn cài đặt}\label{tab:owasp_mapping}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{4.3cm} X}
+        \toprule
+        \textbf{Nhóm kiểm thử} & \textbf{Kịch bản tấn công kiểm chứng} & \textbf{Chốt chặn đối ứng trong mã nguồn} \\
+        \midrule
+        SQL Injection & Chèn chuỗi \texttt{' OR 1=1 --}, ký tự \texttt{\%} hay \texttt{\_} vào ô tìm kiếm, lọc nhiều hãng và tham số \texttt{id} & Tắt giả lập prepare trong \texttt{Database.php}; dùng tham số ràng buộc 100\%; thoát \texttt{LIKE} qua \texttt{escapeLike()} và ép \texttt{FILTER\_VALIDATE\_INT}. \\
+        XSS & Nhập thẻ \texttt{<script>} vào tên người nhận, từ khóa hay địa chỉ giao hàng & Bọc toàn bộ biến hiển thị HTML qua \texttt{e()}; mã hóa dữ liệu biểu đồ qua \texttt{Security::json()} bật cờ thoát thẻ. \\
+        CSRF và phân quyền & Gửi \texttt{POST} thiếu hoặc sai \texttt{csrf\_token}; gọi tệp xử lý bằng \texttt{GET}; user thường vào \texttt{/admin/} & Đầu mọi tệp \texttt{actions/} gọi \texttt{requirePostCsrf()} trả mã~405 hoặc~419; \texttt{Auth::requireAdmin()} trả mã~403; đăng ký ép cứng \texttt{user}. \\
+        Tải tệp an toàn & Đổi đuôi tệp \texttt{.php} thành \texttt{.jpg}, gửi ảnh rỗng hoặc vượt quá 2~MB & \texttt{Uploader} kiểm tra kích thước, chữ ký MIME bằng \texttt{finfo}, \texttt{getimagesize()} và đổi tên hex ngẫu nhiên; \texttt{.htaccess} cấm chạy kịch bản. \\
+        Session, IDOR và đồng thời & Đọc Session trước khi đăng nhập; sửa \texttt{id} xem đơn người khác; hai khách cùng mua chiếc cuối cùng & \texttt{Auth::login()} gọi \texttt{session\_regenerate\_id()}; truy vấn đơn kèm \texttt{user\_id} trả mã~404; \texttt{OrderService} khóa \texttt{FOR UPDATE} và trừ kho \texttt{stock >= ?}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Qua quá trình đối chiếu và kiểm thử thực tế, hệ thống đáp ứng tốt các yêu cầu cốt lõi về toàn vẹn giao dịch, phân quyền phía máy chủ và phòng chống lỗ hổng tiêm nhiễm. Tuy nhiên, sau bước tinh gọn ở giai đoạn hoàn thiện để phù hợp phạm vi môn học, hệ thống hiện không áp dụng cơ chế khóa đăng nhập tạm thời theo số lần thử sai và chưa giữ bộ lọc đích chuyển hướng khi đăng nhập; những giới hạn này được tổng hợp làm cơ sở đề xuất hướng nâng cấp tại Chương~5.
+
+% =====================================================================
+% CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% =====================================================================
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section{Kết quả đạt được}
+
+Sau thời gian nghiên cứu lý thuyết, thiết kế cơ sở dữ liệu và triển khai mã nguồn, nhóm thực hiện đã hoàn thành website bán laptop TechLaptop bằng ngôn ngữ PHP~8.1+ thuần và hệ quản trị cơ sở dữ liệu MySQL InnoDB theo kiến trúc phân tầng 4~lớp kết hợp mẫu PRG. Hệ thống vận hành ổn định trên môi trường XAMPP, phân tách rạch ròi tầng hiển thị, tầng xử lý nghiệp vụ và tầng truy vấn dữ liệu nhằm bảo đảm dễ kiểm tra chéo và bảo trì về sau.
+
+Về mặt chức năng, sản phẩm đáp ứng đầy đủ 12~nhóm nghiệp vụ thực tế cho cả khách hàng lẫn quản trị viên. Khách hàng có thể duyệt sản phẩm theo hãng và nhu cầu, tìm kiếm từ khóa, lọc kết hợp 10~tiêu chí cấu hình, xem thông số chi tiết, thao tác giỏ hàng đồng bộ giá và tồn kho từ MySQL, đặt hàng qua PDO Transaction chống âm kho và deadlock, thử nghiệm thanh toán COD hoặc trực tuyến giả lập và theo dõi lịch sử đơn cá nhân. Phân hệ quản trị cung cấp đầy đủ công cụ quản lý sản phẩm kèm tải ảnh an toàn, xóa mềm laptop đã bán, điều phối trạng thái đơn hàng một chiều kèm hoàn kho, tra cứu người dùng và thống kê doanh thu trực quan bằng Chart.js.
+
+Về mặt an toàn thông tin và giao diện, toàn bộ mã nguồn áp dụng nhất quán các chốt chặn bảo mật theo chuẩn OWASP gồm Prepared Statement tắt giả lập prepare, thoát ký tự đại diện \texttt{LIKE}, mã hóa đầu ra chống XSS, xác thực CSRF bằng \texttt{hash\_equals()} trên mọi tác vụ ghi, đổi mới mã phiên khi đăng nhập hoặc đăng xuất, ràng buộc \texttt{user\_id} chống IDOR và kiểm soát tệp tải lên qua chữ ký MIME kết hợp \texttt{.htaccess}. Giao diện sử dụng tiếng Việt đồng bộ với Bootstrap~5.3.3, tương thích tốt trên cả màn hình máy tính và thiết bị di động.
+
+\section{Những mặt hạn chế còn tồn tại}
+
+Bên cạnh những kết quả đạt được trong phạm vi học phần, hệ thống hiện tại vẫn tồn tại một số giới hạn nhất định về mặt nghiệp vụ và hoàn thiện kỹ thuật:
+
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Thanh toán trực tuyến dừng ở mức giả lập:} Cổng thanh toán \texttt{payment-sim.php} chỉ mô phỏng hai kết quả thành công hoặc thất bại nhằm kiểm thử luồng chuyển trạng thái, chưa kết nối với cổng thanh toán thật của ngân hàng hoặc ví điện tử.
+    \item \textbf{Chưa có khuyến mãi và sắp xếp kết quả:} Sau bước tinh gọn để tập trung vào luồng lọc và giao dịch cốt lõi, hệ thống hiện chỉ hiển thị giá niêm yết cố định và sắp thứ tự mặc định theo sản phẩm mới nhất, chưa hỗ trợ thiết lập giảm giá có thời hạn, mã ưu đãi hay sắp xếp theo giá bán.
+    \item \textbf{Một số chốt chặn xác thực ở mức cơ bản:} Bản hiện tại chưa áp dụng cơ chế khóa tạm thời theo số lần đăng nhập sai để chống dò mật khẩu tự động, chưa giữ bộ lọc đích chuyển hướng khi đăng nhập và đang sử dụng tài khoản quản trị mặc định khởi tạo sẵn trong tệp \texttt{database.sql}.
+    \item \textbf{Thiếu tính năng tương tác và đồng bộ đa thiết bị:} Hệ thống chưa gửi thư điện tử xác nhận đơn hàng tự động qua SMTP, chưa có mục đánh giá của khách đã mua và giỏ hàng lưu theo Session nên chưa đồng bộ khi đổi trình duyệt.
+\end{itemize}
+
+\section{Định hướng nâng cấp và phát triển}
+
+Từ những hạn chế đã phân tích, nhóm đề xuất các hướng mở rộng tiếp theo để hoàn thiện hệ thống theo tiêu chuẩn triển khai thực tế:
+
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Tích hợp thanh toán trực tuyến và thông báo tự động:} Kết nối API thanh toán thực tế như VNPay hoặc MoMo có xác thực chữ ký giao dịch hai chiều, đồng thời gửi email thông báo trạng thái đơn hàng qua giao thức SMTP.
+    \item \textbf{Hoàn thiện lớp phòng vệ xác thực:} Bổ sung bảng theo dõi số lần đăng nhập sai theo tài khoản và địa chỉ IP, khôi phục hàm kiểm tra đường dẫn nội bộ chống Open Redirect khi đăng nhập, cùng quy trình đặt lại mật khẩu qua mã xác thực dùng một lần.
+    \item \textbf{Mở rộng trải nghiệm mua sắm và báo cáo:} Bổ sung lại chức năng khuyến mãi theo thời hạn, bộ chọn sắp xếp danh sách, đồng bộ giỏ hàng lưu trong cơ sở dữ liệu cho người dùng đã đăng nhập, đánh giá sản phẩm sau khi giao thành công và hỗ trợ xuất báo cáo doanh thu ra tệp Excel hoặc PDF.
+\end{itemize}
+
+% =====================================================================
+% TÀI LIỆU THAM KHẢO & PHỤ LỤC
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+{\parindent 0pt \centering \normalfont
+    {\fontsize{16}{21}\selectfont\bfseries TÀI LIỆU THAM KHẢO\par\nobreak}
+    \vspace{12pt}
+}
+
+{\fontsize{12}{16}\selectfont
+\begin{thebibliography}{9}
+
+\bibitem{mdn_http_vi}
+Mozilla Developer Network (MDN), ``HTTP --- Tổng quan về giao thức truyền tải siêu văn bản,'' MDN Web Docs (bản tiếng Việt). [Online]. Available: \url{https://developer.mozilla.org/vi/docs/Web/HTTP}
+
+\bibitem{murach_php_vn}
+J.~Murach và R.~Harris, \textit{Lập trình cơ bản PHP và MySQL} (Trường Đại học FPT biên dịch và hiệu đính). Hà Nội: NXB Bách khoa Hà Nội, 2020.
+
+\bibitem{owasp_cheatsheets}
+OWASP Foundation, ``OWASP Top Ten Web Application Security Risks \& Cheat Sheet Series,'' 2024. [Online]. Available: \url{https://cheatsheetseries.owasp.org/}
+
+\bibitem{php_pdo}
+The PHP Group, ``PHP Manual: PHP Data Objects (PDO) and Session Handling,'' PHP~8.1+ Documentation. [Online]. Available: \url{https://www.php.net/manual/en/book.pdo.php}
+
+\bibitem{mysql_innodb}
+Oracle Corporation, ``MySQL 8.0 Reference Manual: The InnoDB Storage Engine and Locking Reads.'' [Online]. Available: \url{https://dev.mysql.com/doc/refman/8.0/en/innodb-storage-engine.html}
+
+\end{thebibliography}
+}
+
+\clearpage
+\chapter*{PHỤ LỤC A: HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY DỰ ÁN}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC A: HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY DỰ ÁN}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+
+Phụ lục này hướng dẫn chi tiết từng bước cài đặt môi trường, nạp cơ sở dữ liệu mẫu, cấu hình kết nối và vận hành hệ thống TechLaptop từ mã nguồn gốc trên máy cục bộ.
+
+\section*{A.1. Yêu cầu môi trường và phần mở rộng PHP}
+
+Để triển khai đúng với kiến trúc bảo mật và truy vấn dữ liệu của dự án, máy cài đặt cần đáp ứng các thành phần phần mềm tối thiểu sau đây:
+
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item \textbf{Bộ máy chủ cục bộ:} XAMPP phiên bản hỗ trợ \textbf{PHP~8.1 trở lên}, máy chủ Web \textbf{Apache} có bật xử lý tệp \texttt{.htaccess} và hệ quản trị \textbf{MySQL~8.0} hỗ trợ engine InnoDB, bảng mã \texttt{utf8mb4}.
+    \item \textbf{Phần mở rộng PHP bắt buộc:} Trong tệp cấu hình \texttt{php.ini}, kiểm tra các thư viện \texttt{pdo\_mysql} để làm việc với PDO chuẩn, \texttt{fileinfo} để kiểm tra chữ ký MIME thực của ảnh tải lên và \texttt{mbstring} để xử lý chuỗi tiếng Việt Unicode.
+    \item \textbf{Trình duyệt và kết nối mạng:} Trình duyệt web hiện đại (Chrome, Edge hoặc Firefox); cần có kết nối Internet để nạp các thư viện giao diện qua CDN gồm Bootstrap~5.3, Bootstrap Icons và Chart.js~4.4.
+\end{itemize}
+
+\section*{A.2. Triển khai mã nguồn và thiết lập bảo vệ thư mục}
+
+Sao chép toàn bộ thư mục mã nguồn \texttt{FINAL\_PHP} vào thư mục gốc web của XAMPP, thường là \path{C:\xampp\htdocs\FINAL_PHP} hoặc \path{D:\xampp\htdocs\FINAL_PHP}.
+
+Hệ thống đã tích hợp sẵn năm tệp \texttt{.htaccess} nhằm ngăn truy cập trái phép từ trình duyệt, gồm bốn tệp tại các thư mục \path{app/}, \path{config/}, \path{views/} và \path{storage/logs/} dùng chỉ thị \texttt{Require all denied} cùng \texttt{Options -Indexes}. Riêng tệp tại \path{uploads/products/.htaccess} bổ sung quy tắc chặn thực thi các tệp kịch bản như \texttt{.php}, \texttt{.phtml}, \texttt{.phar} hoặc tệp lệnh hệ thống. Khi triển khai trên Apache, cần bảo đảm cấu hình máy chủ ảo bật \texttt{AllowOverride All} và tiến trình PHP có quyền ghi vào hai thư mục \path{uploads/products/} và \path{storage/logs/}.
+
+\section*{A.3. Khởi tạo cơ sở dữ liệu và cấu hình kết nối}
+
+Mở XAMPP Control Panel và nhấn \textbf{Start} cho cả hai dịch vụ \textbf{Apache} và \textbf{MySQL}. Sau đó thực hiện nạp dữ liệu mẫu theo trình tự sau:
+
+\begin{enumerate}
+    \setlength{\itemsep}{3pt}
+    \setlength{\parskip}{0pt}
+    \item Truy cập công cụ quản trị \url{http://localhost/phpmyadmin} trên trình duyệt.
+    \item Chọn thẻ \textbf{Import} (Nhập), chọn tệp \texttt{database.sql} ở thư mục gốc \texttt{FINAL\_PHP} rồi nhấn \textbf{Go} (Thực hiện). Tệp này tự tạo cơ sở dữ liệu \texttt{laptop\_store} với bảng mã \texttt{utf8mb4}, dựng bốn bảng \texttt{users}, \texttt{products}, \texttt{orders}, \texttt{order\_details} và nạp sẵn dữ liệu mẫu.
+    \item Ngoài giao diện web, có thể nạp nhanh bằng dòng lệnh MySQL theo cú pháp:
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=bash, caption={Lệnh nạp nhanh cơ sở dữ liệu và dữ liệu mẫu từ dòng lệnh}]
+mysql -u root -p < database.sql
+\end{lstlisting}
+\end{minipage}
+
+Về cấu hình ứng dụng, tệp \path{config/config.php} thiết lập sẵn thông số kết nối mặc định của XAMPP gồm máy chủ \texttt{127.0.0.1}, cổng \texttt{3306}, tên cơ sở dữ liệu \texttt{laptop\_store}, tài khoản \texttt{root} và mật khẩu rỗng. Khi môi trường cục bộ dùng cổng hoặc mật khẩu khác, không cần sửa trực tiếp tệp dùng chung mà tạo thêm tệp \path{config/database.local.php} để ghi đè theo Mã nguồn~\ref{lst:local_db_config}. Tệp cấu hình riêng này đã được loại trừ khỏi Git nhằm tránh lộ thông số máy cá nhân.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=PHP, label={lst:local_db_config}, caption={Ví dụ tạo tệp config/database.local.php khi dùng cổng hoặc mật khẩu riêng}]
+<?php
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', 3307);
+define('DB_NAME', 'laptop_store');
+define('DB_USER', 'root');
+define('DB_PASS', 'mat_khau_cuc_bo');
+\end{lstlisting}
+\end{minipage}
+
+\section*{A.4. Khởi chạy hệ thống và tài khoản mặc định}
+
+Sau khi hoàn tất nạp cơ sở dữ liệu, mở trình duyệt và truy cập vào trang chủ \url{http://localhost/FINAL_PHP/} hoặc trang đăng nhập \url{http://localhost/FINAL_PHP/login.php}. Nếu chạy thử bằng máy chủ tích hợp qua lệnh \texttt{php -S localhost:8000} tại thư mục gốc, hệ thống vẫn tự định tuyến đúng cho địa chỉ \url{http://localhost:8000/} nhờ phương thức \texttt{Security::url()}. Máy chủ tích hợp này chỉ phù hợp cho kiểm thử nhanh do không đọc tệp \texttt{.htaccess}.
+
+Dữ liệu mẫu từ \texttt{database.sql} cung cấp sẵn các tài khoản và trạng thái khởi tạo như tổng hợp tại Bảng~\ref{tab:appendix_accounts}. Đối với tài khoản khách hàng, người kiểm thử cần tạo tài khoản mới qua trang \texttt{register.php} thay vì đăng nhập vào \texttt{khach\_mau}.
+
+\begin{table}[H]
+    \centering
+    \caption{Danh sách tài khoản khởi tạo sẵn trong dữ liệu mẫu}\label{tab:appendix_accounts}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l l l X}
+        \toprule
+        \textbf{Tên đăng nhập} & \textbf{Mật khẩu} & \textbf{Vai trò} & \textbf{Mục đích sử dụng trong kiểm thử} \\
+        \midrule
+        \texttt{admin} & \texttt{Admin123} & \texttt{admin} & Đăng nhập trang quản trị \texttt{admin/index.php}, quản lý sản phẩm, đơn hàng, người dùng và xem biểu đồ thống kê doanh thu. \\
+        \texttt{khach\_mau} & Bị khóa & \texttt{user} & Gắn sẵn 18~đơn hàng lịch sử (trong đó có 13~đơn hoàn tất) phục vụ thống kê; không dùng để đăng nhập trực tiếp. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section*{A.5. Một số lỗi thường gặp khi triển khai và cách khắc phục}
+
+Bảng~\ref{tab:appendix_troubleshooting} tổng hợp các sự cố phổ biến khi mới thiết lập môi trường chạy thử cùng hướng xử lý tương ứng.
+
+\begin{table}[H]
+    \centering
+    \caption{Hướng dẫn xử lý một số lỗi thường gặp khi khởi chạy}\label{tab:appendix_troubleshooting}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{l X X}
+        \toprule
+        \textbf{Hiện tượng gặp phải} & \textbf{Nguyên nhân thường gặp} & \textbf{Cách kiểm tra và khắc phục} \\
+        \midrule
+        Trang báo lỗi kết nối hệ thống & Dịch vụ MySQL chưa bật, sai cổng, chưa tạo CSDL \texttt{laptop\_store} hoặc sai thông tin đăng nhập DB. & Khởi động MySQL trong XAMPP, nhập lại \texttt{database.sql}, kiểm tra \texttt{config/database.local.php} và xem nhật ký chi tiết tại \texttt{storage/logs/}. \\
+        Không tải được ảnh sản phẩm lên & Ảnh vượt quá giới hạn 2~MB, sai định dạng JPG/PNG/WEBP, thiếu phần mở rộng \texttt{fileinfo} hoặc thiếu quyền ghi. & Bật \texttt{extension=fileinfo} trong \texttt{php.ini}, dùng ảnh đúng định dạng hợp lệ và cấp quyền ghi cho \texttt{uploads/products/}. \\
+        Báo lỗi 419 khi gửi biểu mẫu & Trình duyệt chặn Cookie nên mất phiên \texttt{TECHLAPTOP\_SID}, hoặc mở trang biểu mẫu quá lâu trước khi gửi. & Bật Cookie cho \texttt{localhost}, tải lại trang biểu mẫu để hệ thống cấp lại mã \texttt{csrf\_token} rồi thao tác lại. \\
+        Giao diện hoặc biểu đồ bị vỡ & Máy không có kết nối Internet ở lần tải đầu tiên nên chưa nạp được tệp CSS/JS từ CDN. & Bảo đảm kết nối mạng ổn định và tải lại trang bằng tổ hợp phím \texttt{Ctrl+F5}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\clearpage
+\chapter*{PHỤ LỤC B: BẢNG KIỂM THỬ HỆ THỐNG}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC B: BẢNG KIỂM THỬ HỆ THỐNG}
+
+\clearpage
+\chapter*{PHỤ LỤC C: KỊCH BẢN TRÌNH DIỄN (DEMO)}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC C: KỊCH BẢN TRÌNH DIỄN (DEMO)}
+
+\end{document}

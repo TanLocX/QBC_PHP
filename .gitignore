@@ -1,0 +1,19 @@
+# File trung gian bien dich LaTeX
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# File huong dan AI noi bo
+GEMINI.md
+SKILL/
+
+# File tam he dieu hanh
+Thumbs.db
+.DS_Store
+~$*

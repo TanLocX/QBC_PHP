@@ -81,6 +81,16 @@
   {\thecontentslabel.\ }
   {}
   {\titlerule*[0.28pc]{.}\contentspage}
+\titlecontents{figure}[5.0em]
+  {\normalfont}
+  {\contentslabel[\textbf{Hình \thecontentslabel:}]{5.0em}}
+  {}
+  {\titlerule*[0.28pc]{.}\contentspage}
+\titlecontents{table}[5.0em]
+  {\normalfont}
+  {\contentslabel[\textbf{Bảng \thecontentslabel:}]{5.0em}}
+  {}
+  {\titlerule*[0.28pc]{.}\contentspage}
 
 % --- Kiểm soát dòng mồ côi & góa phụ ---
 \widowpenalty=10000
@@ -305,13 +315,23 @@ Cuối cùng, nhóm xin cảm ơn sự phối hợp, hỗ trợ lẫn nhau của
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
+{\fontsize{12}{15}\selectfont\linespread{1.15}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\renewcommand{\addvspace}[1]{}
 \listoffigures
+}
 
 % --- DANH MỤC BẢNG BIỂU ---
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+{\fontsize{12}{15}\selectfont\linespread{1.15}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\renewcommand{\addvspace}[1]{}
 \listoftables
+}
 
 % =====================================================================
 % NỘI DUNG CHÍNH (Đánh số trang Ả Rập bắt đầu từ Chương 1)
@@ -422,21 +442,7 @@ Khi người dùng truy cập trang danh sách sản phẩm hoặc nhấn nút �
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        box/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=blue!4, text width=3.6cm, minimum height=1.55cm, align=center, font=\small},
-        arr/.style={-{Stealth[length=2.4mm]}, thick, draw=blue!45!black},
-        lbl/.style={font=\footnotesize, align=center, fill=white, inner sep=2pt}
-    ]
-        \node[box] (client) {\textbf{Trình duyệt (Client)}\\HTML, CSS, Bootstrap~5\\Cookie \texttt{TECHLAPTOP\_SID}};
-        \node[box, right=2.1cm of client] (server) {\textbf{Máy chủ Web (Server)}\\Apache + PHP~8.1+\\Session \& Nghiệp vụ};
-        \node[box, right=2.1cm of server] (db) {\textbf{CSDL MySQL}\\Engine InnoDB\\4~bảng dữ liệu};
-
-        \draw[arr] ([yshift=8pt]client.east) -- node[above, lbl] {1. \texttt{GET}/\texttt{POST}} ([yshift=8pt]server.west);
-        \draw[arr] ([yshift=-8pt]server.west) -- node[below, lbl] {4. HTML / 302} ([yshift=-8pt]client.east);
-
-        \draw[arr] ([yshift=8pt]server.east) -- node[above, lbl] {2. PDO SQL} ([yshift=8pt]db.west);
-        \draw[arr] ([yshift=-8pt]db.west) -- node[below, lbl] {3. Dữ liệu} ([yshift=-8pt]server.east);
-    \end{tikzpicture}
+    \includegraphics[width=0.92\linewidth]{images/fig_2_1_client_server.png}
     \caption{Mô hình trao đổi HTTP Client--Server trong hệ thống TechLaptop}\label{fig:client_server_http}
 \end{figure}
 
@@ -496,22 +502,7 @@ Việc tách tầng giúp ba thành viên phát triển chính làm việc song 
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        layer/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=blue!4, text width=8.6cm, minimum height=1.05cm, align=center, font=\small},
-        arr/.style={-{Stealth[length=2.4mm]}, thick, draw=blue!45!black},
-        openarr/.style={-{Stealth[length=2.4mm]}, thick, dashed, draw=black!70}
-    ]
-        \node[layer] (l1) {\textbf{Tầng 1: Presentation} --- \texttt{*.php}, \texttt{views/}, \texttt{actions/}, \texttt{admin/}};
-        \node[layer, below=0.55cm of l1] (l2) {\textbf{Tầng 2: Application / Service} --- \texttt{AuthService}, \texttt{ProductService}, \texttt{CartService}, \texttt{OrderService}};
-        \node[layer, below=0.55cm of l2] (l3) {\textbf{Tầng 3: Persistence / Repository} --- \texttt{UserRepository}, \texttt{ProductRepository}, \texttt{OrderRepository}, \texttt{ReportRepository}};
-        \node[layer, below=0.55cm of l3] (l4) {\textbf{Tầng 4: Database} --- MySQL InnoDB (\texttt{users}, \texttt{products}, \texttt{orders}, \texttt{order\_details})};
-
-        \draw[arr] (l1.south) -- (l2.north);
-        \draw[arr] (l2.south) -- (l3.north);
-        \draw[arr] (l3.south) -- (l4.north);
-
-        \draw[openarr] (l1.east) -- ++(1.1,0) |- node[pos=0.25, right, align=left, font=\footnotesize] {Open Layer\\(chỉ đọc thống kê\\từ \texttt{admin/reports.php})} (l3.east);
-    \end{tikzpicture}
+    \includegraphics[width=0.88\linewidth]{images/fig_2_2_four_layers.png}
     \caption{Kiến trúc phân tầng 4~lớp và ngoại lệ Open Layer trong TechLaptop}\label{fig:four_layer_arch}
 \end{figure}
 
@@ -525,20 +516,7 @@ Theo mẫu PRG, các tệp xử lý tại \texttt{actions/} và \texttt{admin/ac
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        stepbox/.style={draw=blue!45!black, thick, rounded corners=3pt, fill=gray!6, text width=3.4cm, minimum height=1.25cm, align=center, font=\footnotesize},
-        arr/.style={-{Stealth[length=2.3mm]}, thick, draw=blue!45!black}
-    ]
-        \node[stepbox] (b1) {\textbf{1. Gửi biểu mẫu}\\Trình duyệt gửi \texttt{POST}\\kèm \texttt{csrf\_token}};
-        \node[stepbox, right=1.15cm of b1] (b2) {\textbf{2. Xử lý nghiệp vụ}\\\texttt{requirePostCsrf()}\\Gọi Service \& lưu DB};
-        \node[stepbox, right=1.15cm of b2] (b3) {\textbf{3. Chuyển hướng 302}\\Ghi \texttt{Security::flash()}\\Trả mã HTTP~302};
-        \node[stepbox, below=0.95cm of b2] (b4) {\textbf{4. Tải trang GET đích}\\Hiển thị kết quả \& Flash\\Nhấn F5 chỉ lặp lại \texttt{GET}};
-
-        \draw[arr] (b1.east) -- (b2.west);
-        \draw[arr] (b2.east) -- (b3.west);
-        \draw[arr] (b3.south) |- (b4.east);
-        \draw[arr, dashed] (b4.west) -| node[pos=0.25, below, font=\footnotesize] {Không gửi trùng dữ liệu \texttt{POST}} (b1.south);
-    \end{tikzpicture}
+    \includegraphics[width=0.95\linewidth]{images/fig_2_3_prg.png}
     \caption{Lưu đồ hoạt động của mẫu Post--Redirect--Get trong xử lý biểu mẫu}\label{fig:prg_pattern}
 \end{figure}
 
@@ -701,43 +679,7 @@ Riêng Quản trị viên sử dụng tài khoản có vai trò \texttt{admin} �
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        uc/.style={draw=blue!45!black, ellipse, fill=blue!4, minimum width=3.5cm, minimum height=0.72cm, align=center, font=\scriptsize},
-        actorbox/.style={draw=black!75, thick, rounded corners=2pt, fill=gray!8, text width=2.4cm, minimum height=0.85cm, align=center, font=\footnotesize\bfseries},
-        sysbox/.style={draw=black!60, dashed, rounded corners=4pt, inner sep=10pt},
-        assoc/.style={draw=black!70, thick},
-        inherit/.style={-{Triangle[open, length=2.4mm]}, thick, draw=black!75}
-    ]
-        \node[uc] (u1) {Xem, tìm kiếm \& lọc laptop};
-        \node[uc, below=0.28cm of u1] (u2) {Quản lý giỏ hàng};
-        \node[uc, below=0.28cm of u2] (u3) {Đăng ký / Đăng nhập};
-        \node[uc, below=0.28cm of u3] (u4) {Đặt hàng \& Thanh toán};
-        \node[uc, below=0.28cm of u4] (u5) {Xem, hủy đơn \& Hồ sơ};
-        \node[uc, below=0.40cm of u5] (u6) {Quản lý sản phẩm \& Upload ảnh};
-        \node[uc, below=0.28cm of u6] (u7) {Quản lý đơn hàng \& Hoàn kho};
-        \node[uc, below=0.28cm of u7] (u8) {Xem Dashboard, User \& Doanh thu};
-
-        \draw[sysbox] ([xshift=-0.9cm, yshift=0.45cm]u1.north west) rectangle ([xshift=0.9cm, yshift=-0.35cm]u8.south east);
-        \node[font=\footnotesize\bfseries] at ([yshift=0.25cm]u1.north) {Hệ thống TechLaptop};
-
-        \node[actorbox, left=2.0cm of u2] (guest) {Khách\\vãng lai};
-        \node[actorbox, below=1.9cm of guest] (user) {Khách hàng\\(User)};
-        \node[actorbox, right=2.0cm of u7] (admin) {Quản trị viên\\(Admin)};
-
-        \draw[inherit] (user.north) -- (guest.south);
-
-        \draw[assoc] (guest.east) -- (u1.west);
-        \draw[assoc] (guest.east) -- (u2.west);
-        \draw[assoc] (guest.east) -- (u3.west);
-
-        \draw[assoc] (user.east) -- (u4.west);
-        \draw[assoc] (user.east) -- (u5.west);
-
-        \draw[assoc] (admin.west) -- (u3.east);
-        \draw[assoc] (admin.west) -- (u6.east);
-        \draw[assoc] (admin.west) -- (u7.east);
-        \draw[assoc] (admin.west) -- (u8.east);
-    \end{tikzpicture}
+    \includegraphics[width=0.92\linewidth]{images/fig_3_1_usecase.png}
     \caption{Sơ đồ Use Case tổng quát của hệ thống bán laptop TechLaptop}\label{fig:use_case_overview}
 \end{figure}
 
@@ -891,40 +833,7 @@ Về phía thanh toán, đơn \texttt{cod} khởi tạo ở trạng thái \textt
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        st/.style={draw=blue!45!black, thick, rounded corners=4pt, fill=blue!4, text width=2.35cm, minimum height=0.88cm, align=center, font=\footnotesize},
-        stend/.style={draw=blue!45!black, very thick, rounded corners=4pt, fill=green!8, text width=2.35cm, minimum height=0.88cm, align=center, font=\footnotesize\bfseries},
-        stcan/.style={draw=red!60!black, very thick, rounded corners=4pt, fill=red!6, text width=2.8cm, minimum height=0.88cm, align=center, font=\footnotesize\bfseries},
-        payst/.style={draw=black!65, thick, rounded corners=3pt, fill=gray!6, text width=2.35cm, minimum height=0.78cm, align=center, font=\scriptsize},
-        arr/.style={-{Stealth[length=2.1mm]}, thick, draw=blue!45!black},
-        canarr/.style={-{Stealth[length=2.1mm]}, thick, dashed, draw=red!65!black},
-        payarr/.style={-{Stealth[length=2.1mm]}, thick, draw=black!70}
-    ]
-        \node[font=\footnotesize\bfseries, anchor=west] at (-1.3, 1.0) {a) Luồng trạng thái đơn hàng (\texttt{status}):};
-        \node[st] (s_pen) at (0, 0) {\texttt{pending}\\Chờ xử lý};
-        \node[st, right=0.85cm of s_pen] (s_con) {\texttt{confirmed}\\Đã xác nhận};
-        \node[st, right=0.85cm of s_con] (s_shp) {\texttt{shipping}\\Đang giao};
-        \node[stend, right=0.85cm of s_shp] (s_cmp) {\texttt{completed}\\Hoàn tất};
-        \node[stcan, below=1.15cm of s_con] (s_can) {\texttt{cancelled}\\Đã hủy (hoàn kho)};
-
-        \draw[arr] (s_pen) -- (s_con);
-        \draw[arr] (s_con) -- (s_shp);
-        \draw[arr] (s_shp) -- (s_cmp);
-        \draw[canarr] (s_pen.south) |- node[pos=0.25, left, font=\scriptsize] {Khách/Admin} (s_can.west);
-        \draw[canarr] (s_con.south) -- node[right, font=\scriptsize] {Admin} (s_can.north);
-        \draw[canarr] (s_shp.south) |- node[pos=0.25, right, font=\scriptsize] {Admin} (s_can.east);
-
-        \node[font=\footnotesize\bfseries, anchor=west] at (-1.3, -2.55) {b) Luồng trạng thái thanh toán (\texttt{payment\_status}):};
-        \node[payst] (p_unp) at (0, -3.5) {\texttt{unpaid}\\Chưa thanh toán};
-        \node[payst, right=1.35cm of p_unp] (p_fail) {\texttt{failed}\\Thất bại};
-        \node[payst, right=1.35cm of p_fail] (p_paid) {\texttt{paid}\\Đã thanh toán};
-        \node[payst, right=1.35cm of p_paid] (p_ref) {\texttt{refunded}\\Đã hoàn tiền};
-
-        \draw[payarr] (p_unp) -- node[above, font=\scriptsize] {Lỗi} (p_fail);
-        \draw[payarr] (p_fail) -- node[above, font=\scriptsize] {Thử lại đạt} (p_paid);
-        \draw[payarr] (p_unp.north) to[out=22, in=158] node[above, font=\scriptsize] {COD hoàn tất / Online đạt} (p_paid.north);
-        \draw[payarr] (p_paid) -- node[above, font=\scriptsize] {Hủy đơn} (p_ref);
-    \end{tikzpicture}
+    \includegraphics[width=0.95\linewidth]{images/fig_3_3_order_state.png}
     \caption{Sơ đồ chuyển trạng thái đơn hàng và trạng thái thanh toán}\label{fig:order_state_diagram}
 \end{figure}
 
@@ -936,62 +845,7 @@ Cơ sở dữ liệu \texttt{laptop\_store} được thiết kế theo mô hình
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[
-        tbl/.style={draw=blue!45!black, thick, rounded corners=2pt, fill=white, inner sep=0pt, font=\scriptsize},
-        rel/.style={thick, draw=blue!45!black}
-    ]
-        \node[tbl] (t_users) {
-            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
-                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{users}}}}} \\
-                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
-                \texttt{username} : \textit{VARCHAR(30)} (UNIQUE) \\
-                \texttt{password} : \textit{VARCHAR(255)} \\
-                \texttt{role} : \textit{ENUM('admin','user')} \\
-                \texttt{full\_name}, \texttt{email}, \texttt{phone}, \texttt{address} \\
-                \texttt{created\_at} : \textit{TIMESTAMP}
-            \end{tabular}
-        };
-
-        \node[tbl, right=1.6cm of t_users] (t_orders) {
-            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
-                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{orders}}}}} \\
-                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
-                \textbf{FK} \texttt{user\_id} : \textit{INT UNSIGNED} \\
-                \texttt{total\_price} : \textit{BIGINT UNSIGNED} \\
-                \texttt{status}, \texttt{payment\_method}, \texttt{payment\_status} \\
-                \texttt{receiver\_name}, \texttt{receiver\_phone}, \texttt{shipping\_address} \\
-                \texttt{created\_at}, \texttt{updated\_at}, \texttt{completed\_at}
-            \end{tabular}
-        };
-
-        \node[tbl, below=1.15cm of t_users] (t_products) {
-            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
-                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{products}}}}} \\
-                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
-                \texttt{name}, \texttt{brand}, \texttt{cpu}, \texttt{ram}, \texttt{ssd}, \texttt{gpu} \\
-                \texttt{screen\_size}, \texttt{refresh\_rate}, \texttt{needs} \\
-                \texttt{price} : \textit{BIGINT UNSIGNED} \\
-                \texttt{image}, \texttt{description}, \texttt{stock}, \texttt{is\_active} \\
-                \texttt{created\_at}, \texttt{updated\_at}
-            \end{tabular}
-        };
-
-        \node[tbl, below=1.15cm of t_orders] (t_details) {
-            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}@{}}
-                \multicolumn{1}{@{}c@{}}{\colorbox{blue!10}{\parbox{\dimexpr6.1cm-2\fboxsep\relax}{\centering\textbf{\texttt{order\_details}}}}} \\
-                \textbf{PK} \texttt{id} : \textit{INT UNSIGNED} \\
-                \textbf{FK} \texttt{order\_id} : \textit{INT UNSIGNED} \\
-                \textbf{FK} \texttt{product\_id} : \textit{INT UNSIGNED} \\
-                \texttt{product\_name} : \textit{VARCHAR(200)} \\
-                \texttt{unit\_price} : \textit{BIGINT UNSIGNED} \\
-                \texttt{quantity}, \texttt{subtotal}
-            \end{tabular}
-        };
-
-        \draw[rel] (t_users.east) -- node[above, font=\scriptsize] {\texttt{1 : N}} (t_orders.west);
-        \draw[rel] (t_orders.south) -- node[right, font=\scriptsize] {\texttt{1 : N}} (t_details.north);
-        \draw[rel] (t_products.east) -- node[above, font=\scriptsize] {\texttt{1 : N}} (t_details.west);
-    \end{tikzpicture}
+    \includegraphics[width=0.96\linewidth]{images/fig_3_4_erd.png}
     \caption{Sơ đồ thực thể kết hợp (ERD) của cơ sở dữ liệu \texttt{laptop\_store}}\label{fig:erd_diagram}
 \end{figure}
 
@@ -1500,42 +1354,94 @@ public function getRevenueByPeriod(string $groupBy, string $dateFrom, string $da
 
 \section{Kết quả giao diện và vận hành dữ liệu mẫu}
 
-Sau khi hoàn thiện mã nguồn theo kiến trúc bốn tầng và nạp dữ liệu khởi tạo từ \texttt{database.sql}, toàn bộ các màn hình của hai phân hệ Khách hàng và Quản trị viên được chạy thử trên XAMPP ở cả kích thước màn hình máy tính và điện thoại.
+Sau khi hoàn thiện mã nguồn theo kiến trúc bốn tầng và nạp đầy đủ dữ liệu cùng bộ ảnh sản phẩm khởi tạo từ \texttt{database.sql}, toàn bộ các màn hình của hai phân hệ Khách hàng và Quản trị viên đã được chạy kiểm thử trực tiếp trên trình duyệt ở môi trường XAMPP.
 
-Đối với phân hệ Khách hàng, trang chủ \texttt{index.php} hiển thị rõ ràng thanh điều hướng xanh navy tích hợp ô tìm kiếm từ khóa, bảy biểu tượng hãng sản xuất, bảy nút chọn nhanh theo nhu cầu cùng hai khối sản phẩm nổi bật và mới cập nhật. Khi thu hẹp xuống kích thước di động dưới 576~px, lưới thẻ laptop tự chuyển từ bốn cột xuống hai cột đều đặn và thanh điều hướng gộp gọn vào nút mở menu. Tại trang danh sách \texttt{products.php}, thanh bộ lọc bên trái cho phép kết hợp đồng thời mười tiêu chí lọc và tự chuyển thành ngăn kéo trượt khi xem trên thiết bị nhỏ. Kết quả hiển thị trang chủ và danh sách lọc được bố trí tại Hình~\ref{fig:ui_home_catalog}.
+\subsection{Giao diện phân hệ Khách hàng}
+
+Đối với phân hệ Khách hàng, trang chủ \texttt{index.php} hiển thị thanh điều hướng xanh navy tích hợp ô tìm kiếm từ khóa theo tên hoặc CPU, dải biểu tượng bảy hãng sản xuất, bảy nút chọn nhanh theo nhu cầu sử dụng cùng khối laptop nổi bật ở Hình~\ref{fig:ui_home}. Khi thu hẹp xuống kích thước di động dưới 576~px, lưới thẻ laptop tự chuyển từ bốn cột xuống hai cột và thanh điều hướng gộp gọn vào nút mở menu.
 
 \begin{figure}[H]
     \centering
-    \IfFileExists{images/ui_home_catalog.png}{
-        \includegraphics[width=0.92\linewidth]{images/ui_home_catalog.png}
-    }{
-        \fbox{\parbox[c][5.2cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế giao diện Trang chủ và Danh sách lọc\\(\texttt{WORD/QBC/images/ui\_home\_catalog.png})}}
-    }
-    \caption{Giao diện Trang chủ và trang danh sách tìm kiếm, lọc sản phẩm}\label{fig:ui_home_catalog}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_home.jpg}}}}
+    \caption{Giao diện Trang chủ phân hệ Khách hàng trên tệp \texttt{index.php}}\label{fig:ui_home}
 \end{figure}
 
-Tại màn hình chi tiết \texttt{product-detail.php}, thông tin kỹ thuật hiển thị dạng lưới 3$\times$2 kèm biểu tượng trực quan, tự động ẩn những ô chưa có dữ liệu; sản phẩm hết hàng như mẫu mã~12 tự động thay hai nút mua sắm bằng nút trạng thái vô hiệu hóa, còn sản phẩm ngừng kinh doanh ở mã~15 trả về trang báo lỗi 404 thân thiện. Trong luồng mua sắm, giỏ hàng \texttt{cart.php} cho phép tăng giảm số lượng và cập nhật tổng tiền khớp với MySQL, chuyển sang trang xác nhận \texttt{checkout.php} và cổng thanh toán giả lập \texttt{payment-sim.php} trước khi ghi nhận vào lịch sử đơn cá nhân tại \texttt{my-orders.php} như minh họa tại Hình~\ref{fig:ui_detail_checkout}.
+Tại trang danh sách \texttt{products.php} minh họa ở Hình~\ref{fig:ui_products}, thanh bộ lọc bên trái cho phép kết hợp đồng thời mười tiêu chí lọc từ hãng, nhu cầu, mức giá đến thông số phần cứng, còn phía trên hiển thị đúng 29~sản phẩm đang mở bán và ẩn sản phẩm ngừng kinh doanh ở mã~15. Khi xem chi tiết một mẫu máy tại \texttt{product-detail.php} như Hình~\ref{fig:ui_product_detail}, lưới thông số kỹ thuật 3$\times$2 hiện đầy đủ thông tin kèm trạng thái tồn kho, hai nút thao tác mua hàng và danh sách laptop liên quan.
 
 \begin{figure}[H]
     \centering
-    \IfFileExists{images/ui_detail_checkout.png}{
-        \includegraphics[width=0.92\linewidth]{images/ui_detail_checkout.png}
-    }{
-        \fbox{\parbox[c][5.0cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế giao diện Chi tiết sản phẩm và Thanh toán\\(\texttt{WORD/QBC/images/ui\_detail\_checkout.png})}}
-    }
-    \caption{Giao diện chi tiết sản phẩm, giỏ hàng và quy trình thanh toán}\label{fig:ui_detail_checkout}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_products.jpg}}}}
+    \caption{Giao diện danh sách tìm kiếm và bộ lọc 10~tiêu chí tại \texttt{products.php}}\label{fig:ui_products}
 \end{figure}
 
-Về phía phân hệ Quản trị viên, sau khi đăng nhập bằng tài khoản quản trị mặc định, trang tổng quan \texttt{admin/index.php} hiển thị bốn thẻ thống kê gồm tổng sản phẩm, người dùng, tổng đơn hàng và doanh thu hoàn tất, đi kèm biểu đồ doanh thu 30~ngày gần nhất vẽ bằng \texttt{Chart.js}, danh sách đơn hàng gần đây và các mẫu laptop sắp hết kho. Các phân hệ quản lý sản phẩm kèm tải ảnh lên, quản lý trạng thái đơn hàng, tra cứu người dùng và trang báo cáo \texttt{reports.php} theo ngày, tháng, năm đều vận hành ổn định như minh họa tại Hình~\ref{fig:ui_admin_dashboard}.
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_product_detail.jpg}}}}
+    \caption{Giao diện chi tiết sản phẩm tại \texttt{product-detail.php}}\label{fig:ui_product_detail}
+\end{figure}
+
+Trong luồng mua sắm thực tế, giỏ hàng \texttt{cart.php} hiển thị từng dòng sản phẩm kèm nút tăng giảm số lượng bị giới hạn theo tồn kho và khối tóm tắt đơn hàng tính tổng tiền trực tiếp từ MySQL như Hình~\ref{fig:ui_cart}. Sang bước tiếp theo tại \texttt{checkout.php} ở Hình~\ref{fig:ui_checkout}, biểu mẫu tự điền sẵn thông tin người nhận từ hồ sơ tài khoản đang đăng nhập và cho phép chọn một trong hai phương thức thanh toán là COD hoặc trực tuyến giả lập.
 
 \begin{figure}[H]
     \centering
-    \IfFileExists{images/ui_admin_dashboard.png}{
-        \includegraphics[width=0.92\linewidth]{images/ui_admin_dashboard.png}
-    }{
-        \fbox{\parbox[c][5.0cm][c]{0.88\linewidth}{\centering\small Khung hiển thị ảnh chụp thực tế Trang tổng quan và Thống kê doanh thu quản trị\\(\texttt{images/ui\_admin\_dashboard.png})}}
-    }
-    \caption{Giao diện Bảng điều khiển tổng quan và Thống kê doanh thu quản trị}\label{fig:ui_admin_dashboard}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_cart.jpg}}}}
+    \caption{Giao diện giỏ hàng đồng bộ giá và tồn kho từ cơ sở dữ liệu tại \texttt{cart.php}}\label{fig:ui_cart}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_checkout.jpg}}}}
+    \caption{Giao diện xác nhận đặt hàng và thanh toán tại \texttt{checkout.php}}\label{fig:ui_checkout}
+\end{figure}
+
+Sau khi xác nhận đặt đơn theo hình thức COD, trang \texttt{order-success.php} hiển thị thông báo thành công, mã đơn mới tạo và bảng chi tiết sản phẩm đã chốt giá như Hình~\ref{fig:ui_order_success}. Ngược lại, nếu khách chọn thanh toán trực tuyến giả lập, hệ thống chuyển sang cổng \texttt{payment-sim.php} tại Hình~\ref{fig:ui_payment_sim} với ba lựa chọn mô phỏng kết quả thành công, thất bại hoặc thanh toán sau để kiểm chứng luồng cập nhật trạng thái đơn.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_order_success.jpg}}}}
+    \caption{Giao diện thông báo đặt hàng thành công tại \texttt{order-success.php}}\label{fig:ui_order_success}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_payment_sim.jpg}}}}
+    \caption{Giao diện cổng thanh toán trực tuyến giả lập tại \texttt{payment-sim.php}}\label{fig:ui_payment_sim}
+\end{figure}
+
+\subsection{Giao diện phân hệ Quản trị viên và vận hành dữ liệu mẫu}
+
+Sau khi đăng nhập bằng tài khoản quản trị, trang tổng quan \texttt{admin/index.php} hiển thị bốn thẻ số liệu chính gồm tổng sản phẩm, người dùng, tổng đơn hàng và doanh thu hoàn tất, đi kèm biểu đồ doanh thu 30~ngày gần nhất vẽ bằng Chart.js, danh sách đơn gần đây và cảnh báo laptop sắp hết kho như Hình~\ref{fig:ui_admin_dashboard}. Các phân hệ quản trị tiếp theo tại Hình~\ref{fig:ui_admin_products} và Hình~\ref{fig:ui_admin_orders} cho phép tìm kiếm, lọc và xử lý trực tiếp danh mục sản phẩm cũng như trạng thái xử lý của từng đơn hàng.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_admin_dashboard.jpg}}}}
+    \caption{Giao diện tổng quan và biểu đồ doanh thu 30~ngày tại \texttt{admin/index.php}}\label{fig:ui_admin_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_admin_products.jpg}}}}
+    \caption{Giao diện quản lý danh sách sản phẩm tại \texttt{admin/products.php}}\label{fig:ui_admin_products}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_admin_orders.jpg}}}}
+    \caption{Giao diện quản lý và lọc đơn hàng phía quản trị tại \texttt{admin/orders.php}}\label{fig:ui_admin_orders}
+\end{figure}
+
+Ngoài sản phẩm và đơn hàng, trang \texttt{admin/users.php} hỗ trợ quản trị viên tra cứu thông tin tài khoản, vai trò và tổng số đơn gắn với từng người dùng như Hình~\ref{fig:ui_admin_users}. Trang thống kê doanh thu \texttt{admin/reports.php} ở Hình~\ref{fig:ui_admin_reports} cung cấp bộ lọc theo ngày, tháng hoặc năm kèm ba thẻ chỉ số tổng hợp, biểu đồ cột trực quan và bảng số liệu chi tiết theo từng mốc thời gian.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_admin_users.jpg}}}}
+    \caption{Giao diện tra cứu danh sách người dùng tại \texttt{admin/users.php}}\label{fig:ui_admin_users}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\textcolor{gray!45}{\fbox{\includegraphics[width=0.94\linewidth]{images/ui_admin_reports.jpg}}}}
+    \caption{Giao diện thống kê doanh thu theo ngày tại \texttt{admin/reports.php}}\label{fig:ui_admin_reports}
 \end{figure}
 
 Kết quả đối chiếu số liệu vận hành thực tế trên dữ liệu mẫu của tệp \texttt{database.sql} được tổng hợp tại Bảng~\ref{tab:sample_operation}, khẳng định toàn bộ các truy vấn thống kê, lọc sản phẩm và xử lý biên hoạt động chính xác theo thiết kế.
@@ -1787,10 +1693,105 @@ Bảng~\ref{tab:appendix_troubleshooting} tổng hợp các sự cố phổ bi�
 \chapter*{PHỤ LỤC B: BẢNG KIỂM THỬ HỆ THỐNG}
 \phantomsection
 \addcontentsline{toc}{chapter}{PHỤ LỤC B: BẢNG KIỂM THỬ HỆ THỐNG}
+\renewcommand{\thetable}{B.\arabic{table}}
+\setcounter{table}{0}
 
-\clearpage
-\chapter*{PHỤ LỤC C: KỊCH BẢN TRÌNH DIỄN (DEMO)}
-\phantomsection
-\addcontentsline{toc}{chapter}{PHỤ LỤC C: KỊCH BẢN TRÌNH DIỄN (DEMO)}
+Phụ lục này trình bày chi tiết từng kịch bản kiểm thử đã thực hiện trên bộ dữ liệu mẫu của tệp \texttt{database.sql} nhằm kiểm chứng độ chính xác của các chức năng nghiệp vụ, xử lý tình huống biên và khả năng phòng vệ trước các lỗ hổng bảo mật phổ biến.
+
+\section*{B.1. Kịch bản kiểm thử chức năng hộp đen}
+
+Quá trình kiểm thử chức năng được thực hiện theo bốn nhóm tác vụ chính từ phía khách hàng đến quản trị viên. Kết quả thực thi 16~ca kiểm thử hộp đen trên trình duyệt kết hợp đối chiếu cơ sở dữ liệu được tổng hợp tại Bảng~\ref{tab:appendix_blackbox}.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{c >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.5cm} c}
+    \caption{Chi tiết các kịch bản kiểm thử chức năng hộp đen trên toàn hệ thống}\label{tab:appendix_blackbox} \\
+    \toprule
+    \textbf{Mã} & \textbf{Nhóm chức năng} & \textbf{Thao tác và dữ liệu kiểm thử} & \textbf{Kết quả mong đợi và ghi nhận} & \textbf{Đạt} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Mã} & \textbf{Nhóm chức năng} & \textbf{Thao tác và dữ liệu kiểm thử} & \textbf{Kết quả mong đợi và ghi nhận} & \textbf{Đạt} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r}{\textit{(Xem tiếp trang sau)}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    TC01 & Trang chủ và tìm kiếm & Mở \texttt{index.php}; nhập từ khóa \texttt{Ryzen 7} vào thanh tìm kiếm. & Hiển thị khối laptop nổi bật/mới và trả đúng danh sách máy dùng CPU Ryzen~7. & Đạt \\
+    \midrule
+    TC02 & Bộ lọc 10~tiêu chí & Chọn hãng \texttt{asus}, nhu cầu \texttt{gaming}, RAM \texttt{16 GB}, mức giá 15--25~triệu. & Lọc khớp điều kiện đồng thời, giữ nguyên giá trị đang chọn trên thanh lọc và phân trang lại. & Đạt \\
+    \midrule
+    TC03 & Phân trang và biên mở bán & Mở \texttt{products.php} kiểm tra 29~sản phẩm mở bán và truy cập trực tiếp \texttt{?id=15}. & Chia 3~trang hợp lệ theo định mức 12~SP/trang; mã~15 (\texttt{is\_active = 0}) trả lỗi 404. & Đạt \\
+    \midrule
+    TC04 & Chi tiết hết hàng & Truy cập \texttt{product-detail.php?id=12} (\texttt{stock = 0}) và ẩn thông số trống. & Hiển thị trạng thái hết hàng, khóa nút đặt mua và tự ẩn các ô thông số kỹ thuật rỗng. & Đạt \\
+    \midrule
+    TC05 & Đăng ký tài khoản & Nhập mật khẩu dưới 8~ký tự hoặc thiếu chữ số; sau đó nhập dữ liệu hợp lệ. & Chặn mật khẩu yếu hoặc trùng tài khoản/email; tạo mới luôn gán vai trò \texttt{user}. & Đạt \\
+    \midrule
+    TC06 & Đăng nhập và đăng xuất & Đăng nhập tài khoản vừa tạo ở trạng thái hợp lệ rồi nhấn đăng xuất. & Phiên được cấp mới đúng vai trò; khi đăng xuất xóa phiên giỏ hàng và mã CSRF. & Đạt \\
+    \midrule
+    TC07 & Hồ sơ và đổi mật khẩu & Mở \texttt{profile.php} sửa địa chỉ; đổi mật khẩu khi nhập sai mật khẩu cũ. & Cập nhật đúng hồ sơ vào bảng \texttt{users}; từ chối đổi mật khẩu khi mật khẩu cũ không khớp. & Đạt \\
+    \midrule
+    TC08 & Giỏ hàng Session & Thêm SP mã~1 vào giỏ, tăng vượt quá tồn kho 20~chiếc trên \texttt{cart.php}. & Hệ thống tự kẹp số lượng tối đa về đúng tồn kho trong MySQL và tính lại thành tiền. & Đạt \\
+    \midrule
+    TC09 & Mua ngay chưa đăng nhập & Chưa đăng nhập, nhấn nút Mua ngay trên trang chi tiết sản phẩm. & Thêm sản phẩm vào giỏ Session và tự chuyển hướng sang \texttt{login.php} để xác thực. & Đạt \\
+    \midrule
+    TC10 & Đặt hàng COD & Tại \texttt{checkout.php}, điền thông tin nhận hàng hợp lệ và chọn phương thức \texttt{cod}. & Lưu đơn \texttt{pending}/\texttt{unpaid}, trừ tồn kho trong Transaction và chuyển trang thành công. & Đạt \\
+    \midrule
+    TC11 & Thanh toán giả lập & Đặt đơn \texttt{online\_sim}, lần lượt thử nút thất bại rồi thử lại thành công. & Trạng thái thanh toán chuyển \texttt{failed} rồi \texttt{paid} đúng qua cổng \texttt{payment-sim.php}. & Đạt \\
+    \midrule
+    TC12 & Hủy đơn cá nhân & Mở \texttt{order-detail.php} của đơn \texttt{pending} và nhấn hủy đơn hàng. & Đơn chuyển sang \texttt{cancelled} và cộng hoàn lại đúng số lượng tồn kho đã trừ. & Đạt \\
+    \midrule
+    TC13 & Quản lý sản phẩm Admin & Thêm sản phẩm kèm ảnh JPG hợp lệ; sửa và xóa sản phẩm đã có trong đơn hàng. & Ảnh lưu vào \texttt{uploads/products/}; sản phẩm đã bán bị xóa mềm sang \texttt{is\_active = 0}. & Đạt \\
+    \midrule
+    TC14 & Chuyển trạng thái đơn & Thử chuyển \texttt{online\_sim} chưa \texttt{paid} sang \texttt{completed}; thử hủy đơn đã trả tiền. & Chặn hoàn tất đơn online chưa thu tiền; hủy đơn đã \texttt{paid} hoàn kho và sang \texttt{refunded}. & Đạt \\
+    \midrule
+    TC15 & Quản lý người dùng & Mở \texttt{admin/users.php} tìm theo tên đăng nhập hoặc email của khách hàng. & Hiển thị đúng thông tin hồ sơ, vai trò và số đơn hàng gắn với từng tài khoản. & Đạt \\
+    \midrule
+    TC16 & Dashboard và báo cáo & Đối chiếu số liệu \texttt{admin/index.php} và \texttt{admin/reports.php} trên dữ liệu mẫu. & Đạt đúng 13/18~đơn hoàn tất với doanh thu 397.930.000~đ; biểu đồ vẽ đủ 30~ngày. & Đạt \\
+\end{longtable}
+}
+
+\section*{B.2. Kịch bản kiểm thử bảo mật OWASP và toàn vẹn giao dịch}
+
+Bên cạnh kiểm thử chức năng, nhóm thực hiện 8~kịch bản giả lập tấn công và tranh chấp đồng thời tương ứng với các chốt chặn đã thiết kế ở Chương~2 và Chương~4, kết quả tổng hợp tại Bảng~\ref{tab:appendix_security}.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{c >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.5cm} c}
+    \caption{Chi tiết các kịch bản kiểm thử bảo mật OWASP và toàn vẹn giao dịch}\label{tab:appendix_security} \\
+    \toprule
+    \textbf{Mã} & \textbf{Nhóm kiểm thử} & \textbf{Dữ liệu hoặc thao tác tấn công} & \textbf{Phản ứng của hệ thống và chốt chặn} & \textbf{Đạt} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Mã} & \textbf{Nhóm kiểm thử} & \textbf{Dữ liệu hoặc thao tác tấn công} & \textbf{Phản ứng của hệ thống và chốt chặn} & \textbf{Đạt} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r}{\textit{(Xem tiếp trang sau)}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    SEC01 & SQL Injection & Nhập \texttt{' OR 1=1 --}, \texttt{100\%} vào ô tìm kiếm hoặc sửa tham số \texttt{?id=1 OR 1=1}. & Chuỗi tìm kiếm bị thoát ký tự đại diện qua \texttt{escapeLike()}; \texttt{id} sai kiểu trả 404; PDO tắt giả lập. & Đạt \\
+    \midrule
+    SEC02 & Cross-Site Scripting & Nhập thẻ \texttt{<script>alert(1)</script>} vào tên người nhận hoặc từ khóa tìm kiếm. & Toàn bộ đầu ra HTML được mã hóa bằng \texttt{e()}; dữ liệu biểu đồ lọc qua \texttt{Security::json()}. & Đạt \\
+    \midrule
+    SEC03 & CSRF và HTTP Method & Gửi \texttt{POST} thiếu hoặc sai \texttt{csrf\_token}; truy cập thẳng tệp trong \texttt{actions/} bằng \texttt{GET}. & Hàm \texttt{requirePostCsrf()} từ chối ngay đầu tệp, trả mã lỗi 419 (CSRF) hoặc 405 (Method). & Đạt \\
+    \midrule
+    SEC04 & Phân quyền RBAC & Sửa POST đăng ký thêm \texttt{role=admin}; dùng tài khoản thường mở \texttt{/admin/}. & Đăng ký ép cứng vai trò \texttt{user}; trang quản trị gọi \texttt{Auth::requireAdmin()} chặn mã~403. & Đạt \\
+    \midrule
+    SEC05 & Tham chiếu IDOR & Đăng nhập tài khoản khác rồi sửa \texttt{?id=} để xem hoặc gửi POST hủy đơn của \texttt{khach\_mau}. & Truy vấn luôn ràng buộc thêm điều kiện \texttt{AND user\_id = :uid}, trả lỗi 404 và không sửa dữ liệu. & Đạt \\
+    \midrule
+    SEC06 & Tải tệp nguy hiểm & Đổi đuôi tệp \texttt{.php} thành \texttt{.jpg}, gửi tệp rỗng hoặc ảnh vượt quá 2~MB. & \texttt{Uploader} kiểm tra chữ ký MIME qua \texttt{finfo} và \texttt{getimagesize()}, từ chối trước khi lưu. & Đạt \\
+    \midrule
+    SEC07 & Phiên và thư mục ẩn & Ghi nhận mã cookie \texttt{TECHLAPTOP\_SID} trước khi đăng nhập; mở \texttt{/config/config.php}. & Đổi mã phiên qua \texttt{session\_\-regenerate\_\-id(true)}; Apache và \texttt{.htaccess} trả mã~403 chặn truy cập. & Đạt \\
+    \midrule
+    SEC08 & Giá giả mạo và tranh chấp kho & Giả mạo giá ở trình duyệt hoặc gửi hai yêu cầu mua cùng lúc chiếc laptop cuối cùng. & \texttt{OrderService} tính giá từ MySQL, khóa \texttt{FOR UPDATE} theo ID tăng dần nên không âm kho. & Đạt \\
+\end{longtable}
+}
 
 \end{document}
